@@ -64,20 +64,11 @@
       font-size: 1.3rem;
     }
 
-    .username-btn {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid transparent;
+    .username-label {
       font-size: 1.05rem;
       font-weight: 700;
       padding: 4px 8px;
       border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .username-btn:hover {
-      background: var(--panel-2);
-      border-color: var(--border);
     }
 
     .flag-btn {
@@ -131,6 +122,56 @@
 
     .icon-btn:hover {
       border-color: var(--green);
+    }
+
+    .auth-gate {
+      max-width: 440px;
+      margin: 56px auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .auth-tab-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .auth-error {
+      color: #f06d6d;
+      font-size: 0.9rem;
+      min-height: 20px;
     }
 
     .container {
@@ -195,8 +236,8 @@
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 15px;
-      font-size: 1.15rem;
+      padding: 14px;
+      font-size: 1.08rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 0 #536e3a;
@@ -340,10 +381,6 @@
       border-bottom: 1px solid #302e2b;
     }
 
-    .res-win { color: #8ad662; font-weight: 700; }
-    .res-loss { color: #f06d6d; font-weight: 700; }
-    .res-draw { color: #ffd166; font-weight: 700; }
-
     .game-layout, .challenge-layout {
       display: grid;
       grid-template-columns: minmax(280px, 560px) minmax(300px, 1fr);
@@ -391,12 +428,6 @@
       font-size: 0.98rem;
     }
 
-    .captured {
-      font-size: 1.05rem;
-      letter-spacing: 2px;
-      min-height: 20px;
-    }
-
     .clock {
       background: #171614;
       border: 1px solid var(--border);
@@ -407,11 +438,6 @@
       font-weight: 800;
       min-width: 78px;
       text-align: center;
-    }
-
-    .clock.active-clock {
-      background: #f3f0ec;
-      color: #171614;
     }
 
     .board {
@@ -436,76 +462,8 @@
       cursor: pointer;
     }
 
-    .square.light {
-      background: var(--board-light);
-      color: #8f623e;
-    }
-
-    .square.dark {
-      background: var(--board-dark);
-      color: #f6e4c6;
-    }
-
-    .coord-rank {
-      position: absolute;
-      top: 3px;
-      left: 5px;
-      font-size: clamp(0.68rem, 1.35vw, 0.88rem);
-      font-weight: 800;
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .coord-file {
-      position: absolute;
-      bottom: 3px;
-      right: 5px;
-      font-size: clamp(0.68rem, 1.35vw, 0.88rem);
-      font-weight: 800;
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .square.selected { outline: 3px solid var(--select); outline-offset: -3px; filter: brightness(1.06); }
-    .square.last-move { box-shadow: inset 0 0 0 4px rgba(255, 209, 102, 0.8); }
-    .square.hint-from { box-shadow: inset 0 0 0 4px rgba(46, 196, 182, 0.85); }
-    .square.hint-to::after {
-      content: "★";
-      position: absolute;
-      top: 4px;
-      right: 6px;
-      font-size: 0.8rem;
-      color: #064e48;
-      background: var(--hint);
-      border-radius: 50%;
-      width: 17px;
-      height: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .square.move-dot::before {
-      content: "";
-      width: 28%;
-      height: 28%;
-      border-radius: 50%;
-      background: rgba(35, 25, 18, 0.36);
-      position: absolute;
-    }
-    .square.capture-ring { box-shadow: inset 0 0 0 5px rgba(35, 25, 18, 0.52); }
-
-    .piece-white {
-      color: #ffffff;
-      -webkit-text-stroke: 1.4px #241d17;
-      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
-      line-height: 1;
-    }
-    .piece-black {
-      color: #26221e;
-      -webkit-text-stroke: 0.8px #111111;
-      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.25);
-      line-height: 1;
-    }
+    .square.light { background: var(--board-light); color: #8f623e; }
+    .square.dark { background: var(--board-dark); color: #f6e4c6; }
 
     .game-sidebar, .challenge-panel {
       background: var(--panel);
@@ -517,7 +475,7 @@
       gap: 14px;
     }
 
-    .back-home-btn {
+    .back-home-btn, .diff-btn, .action-btn {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -527,88 +485,20 @@
       cursor: pointer;
     }
 
-    .back-home-btn:hover {
-      border-color: var(--green);
-    }
-
-    .section-title {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .diff-row {
+    .diff-row, .actions-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .diff-btn, .action-btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
+    .actions-row {
+      grid-template-columns: 1fr 1fr;
     }
 
     .diff-btn.active {
       background: #9e2224;
       border-color: #ef484a;
       color: #ffffff;
-    }
-
-    .status-box {
-      background: var(--panel-2);
-      border-left: 4px solid var(--board-dark);
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      line-height: 1.45;
-    }
-
-    .coach-box {
-      background: rgba(46, 196, 182, 0.1);
-      border: 1px solid rgba(46, 196, 182, 0.45);
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      color: #d6fffb;
-    }
-
-    .coach-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .coach-box button {
-      background: var(--hint);
-      color: #072825;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .coach-box button.secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: #d6fffb;
-      border: 1px solid rgba(46, 196, 182, 0.4);
-    }
-
-    .actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
     }
 
     .action-btn.primary {
@@ -623,15 +513,13 @@
       font-weight: 800;
     }
 
-    .moves-list {
+    .status-box, .coach-box, .moves-list {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 12px;
-      max-height: 165px;
-      overflow-y: auto;
-      font-size: 0.9rem;
-      line-height: 1.6;
+      padding: 12px;
+      font-size: 0.92rem;
+      line-height: 1.5;
     }
 
     .modal-overlay {
@@ -657,20 +545,6 @@
       gap: 14px;
     }
 
-    .modal h2 {
-      font-size: 1.25rem;
-    }
-
-    .modal input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 1rem;
-    }
-
     .flag-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -691,11 +565,6 @@
       font-size: 0.8rem;
     }
 
-    .flag-option:hover {
-      border-color: var(--green);
-      background: var(--panel-hover);
-    }
-
     .hidden {
       display: none !important;
     }
@@ -705,8 +574,8 @@
   <header>
     <div class="profile-bar">
       <div class="avatar">♙</div>
-      <button class="username-btn" id="usernameBtn" title="Adını değiştirmek için tıkla">Oyuncu</button>
-      <button class="flag-btn" id="flagBtn" title="Ülke bayrağını seç">
+      <span class="username-label" id="usernameDisplay">Misafir</span>
+      <button class="flag-btn" id="flagBtn" type="button" title="Ülke bayrağını seç">
         <span id="flagIcon">🇹🇷</span>
         <span style="font-size:0.75rem;">▾</span>
       </button>
@@ -717,18 +586,33 @@
       <div class="badge">Taş Puanı: <strong id="matScoreValue">0</strong></div>
       <div class="badge">Elo: <strong id="eloValue">1200</strong></div>
       <button class="icon-btn" id="soundToggleBtn" type="button">🔊 Ses: Açık</button>
+      <button class="icon-btn hidden" id="logoutBtn" type="button">Çıkış Yap</button>
     </div>
   </header>
 
-  <main class="container">
+  <section id="authGate" class="auth-gate">
+    <h2>satrançoyna.com</h2>
+    <p style="color:var(--muted); font-size:0.92rem;">
+      Kayıt ol veya mevcut hesabınla giriş yap. Kayıt olan ad bir daha başkasının kaydı için kullanılamaz.
+    </p>
+    <div class="auth-tabs">
+      <button class="auth-tab-btn active" id="tabRegisterBtn" type="button">Kayıt Ol</button>
+      <button class="auth-tab-btn" id="tabLoginBtn" type="button">Giriş Yap</button>
+    </div>
+    <input class="auth-input" type="text" id="authUsernameInput" maxlength="20" placeholder="Kullanıcı adı yaz..." />
+    <div class="auth-error" id="authErrorMsg"></div>
+    <button class="start-btn" id="authSubmitBtn" type="button">Kayıt Ol</button>
+  </section>
+
+  <main class="container hidden" id="appContainer">
     <section id="homeView">
       <div class="home-top">
         <div class="left-menu">
           <div class="left-title">Süre Seç ve Başla</div>
           <div class="time-row">
-            <button class="time-btn" data-min="2">2 dk</button>
-            <button class="time-btn" data-min="5">5 dk</button>
-            <button class="time-btn active" data-min="10">10 dk</button>
+            <button class="time-btn" data-min="2" type="button">2 dk</button>
+            <button class="time-btn" data-min="5" type="button">5 dk</button>
+            <button class="time-btn active" data-min="10" type="button">10 dk</button>
           </div>
           <button class="start-btn" id="startSelectedBtn" type="button">Oyunu Başlat</button>
 
@@ -748,7 +632,7 @@
             <div class="mini-board-preview" id="previewDailyPuzzle"></div>
             <div class="card-body">
               <div class="card-title" id="dailyPuzzleTitle">🧩 Günlük Bulmaca #1</div>
-              <div class="card-sub" id="dailyPuzzleSub">Eğitmen eşliğinde tahtada çöz</div>
+              <div class="card-sub">Eğitmen eşliğinde tahtada çöz</div>
               <button class="card-btn" id="openDailyPuzzleBtn" type="button">Günlük Bulmacayı Çöz</button>
             </div>
           </div>
@@ -757,7 +641,7 @@
             <div class="mini-board-preview" id="previewLesson"></div>
             <div class="card-body">
               <div class="card-title" id="lessonCardTitle">🎓 Başlangıç Dersi #1</div>
-              <div class="card-sub" id="lessonCardSub">Günde en fazla 4 ders • Hoca öğretir</div>
+              <div class="card-sub">Günde en fazla 4 ders • Hoca öğretir</div>
               <button class="card-btn" id="openLessonBtn" type="button">Sonraki Ders</button>
             </div>
           </div>
@@ -798,7 +682,6 @@
           <div class="player-strip">
             <div class="player-info">
               <span class="player-name" id="topPlayerLabel">Siyah • Bot (Orta)</span>
-              <span class="captured" id="capturedByWhite"></span>
             </div>
             <div class="clock" id="blackClock">10:00</div>
           </div>
@@ -808,44 +691,27 @@
           <div class="player-strip">
             <div class="player-info">
               <span class="player-name" id="bottomPlayerLabel">Beyaz • Sen</span>
-              <span class="captured" id="capturedByBlack"></span>
             </div>
-            <div class="clock active-clock" id="whiteClock">10:00</div>
+            <div class="clock" id="whiteClock">10:00</div>
           </div>
         </div>
 
         <aside class="game-sidebar">
           <button class="back-home-btn" id="backHomeBtn" type="button">← Ana Sayfaya Dön</button>
-
           <div id="difficultySection">
             <div class="section-title">Zorluk Seviyesi</div>
             <div class="diff-row">
-              <button class="diff-btn" data-diff="easy">Kolay (800)</button>
-              <button class="diff-btn active" data-diff="medium">Orta (1200)</button>
-              <button class="diff-btn" data-diff="hard">Zor (1600)</button>
+              <button class="diff-btn" data-diff="easy" type="button">Kolay (800)</button>
+              <button class="diff-btn active" data-diff="medium" type="button">Orta (1200)</button>
+              <button class="diff-btn" data-diff="hard" type="button">Zor (1600)</button>
             </div>
           </div>
-
           <div class="status-box" id="statusBox">Sıra: <strong>Beyaz</strong> • Hamleni yap!</div>
-
-          <div class="coach-box hidden" id="coachBox">
-            <div id="coachText">Eğitmen hazır! Hamlelerini değerlendirip sana yardımcı olacağım.</div>
-            <div class="coach-actions">
-              <button id="retryMoveBtn" type="button">Hamleyi Baştan Yap</button>
-              <button id="hintBtn" type="button">İpucu Ver</button>
-              <button id="voiceToggleBtn" class="secondary" type="button">🗣️ Hoca Sesi: Açık</button>
-            </div>
-          </div>
-
           <div class="actions-row">
             <button class="action-btn primary" id="newGameBtn" type="button">Yeni Oyun</button>
             <button class="action-btn" id="undoBtn" type="button">Geri Al</button>
           </div>
-
-          <div>
-            <div class="section-title">Hamle Geçmişi</div>
-            <div class="moves-list" id="movesList">Henüz hamle yapılmadı.</div>
-          </div>
+          <div class="moves-list" id="movesList">Henüz hamle yapılmadı.</div>
         </aside>
       </div>
     </section>
@@ -855,16 +721,13 @@
         <div class="board-column">
           <div class="board" id="challengeBoard"></div>
         </div>
-
         <aside class="challenge-panel">
           <button class="back-home-btn" id="challengeBackBtn" type="button">← Ana Sayfaya Dön</button>
           <h2 id="challengeTitle" style="font-size:1.2rem;">Başlık</h2>
-          <div class="coach-box" id="challengeCoachBox">
-            <div id="challengeCoachSpeech">Eğitmen konuşmaya hazırlanıyor...</div>
-          </div>
+          <div class="coach-box" id="challengeCoachSpeech">Eğitmen hazır.</div>
           <p id="challengeDesc" style="line-height:1.5; color:#e6e2dc; font-size:0.95rem;"></p>
-          <div class="status-box" id="challengeStatus">Tahtadaki taşı tıklayıp hedef kareye oynayarak çöz!</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div class="status-box" id="challengeStatus">Tahtadaki taşı oynayarak çöz!</div>
+          <div style="display:flex; gap:8px;">
             <button class="action-btn" style="flex:1;" id="challengeResetBtn" type="button">Baştan Dene</button>
             <button class="action-btn primary" style="flex:1;" id="challengeTipBtn" type="button">İpucu</button>
           </div>
@@ -873,15 +736,6 @@
       </div>
     </section>
   </main>
-
-  <div class="modal-overlay hidden" id="nameModal">
-    <div class="modal">
-      <h2>satrançoyna.com'a Hoş Geldin!</h2>
-      <p style="color:var(--muted); font-size:0.92rem;">Oyunda görünecek kullanıcı adını yaz:</p>
-      <input type="text" id="usernameInput" maxlength="20" placeholder="Örn: SatrançUstası" />
-      <button class="start-btn" id="saveNameBtn" type="button">Kaydet ve Başla</button>
-    </div>
-  </div>
 
   <div class="modal-overlay hidden" id="flagModal">
     <div class="modal">
@@ -896,182 +750,270 @@
       w: { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" },
       b: { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }
     };
-    const PIECE_NAMES = { p: "piyon", n: "at", b: "fil", r: "kale", q: "vezir", k: "şah" };
-    const CAPTURE_POINTS = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-    const ENGINE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
-    const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
-
     const COUNTRIES = [
-      { flag: "🇹🇷", name: "Türkiye" },
-      { flag: "🇦🇿", name: "Azerbaycan" },
-      { flag: "🇺🇸", name: "ABD" },
-      { flag: "🇩🇪", name: "Almanya" },
-      { flag: "🇬🇧", name: "İngiltere" },
-      { flag: "🇫🇷", name: "Fransa" },
-      { flag: "🇪🇸", name: "İspanya" },
-      { flag: "🇮🇹", name: "İtalya" },
-      { flag: "🇯🇵", name: "Japonya" },
-      { flag: "🇧🇷", name: "Brezilya" },
-      { flag: "🇰🇷", name: "G. Kore" },
-      { flag: "🇳🇱", name: "Hollanda" }
+      { flag: "🇹🇷", name: "Türkiye" }, { flag: "🇦🇿", name: "Azerbaycan" },
+      { flag: "🇺🇸", name: "ABD" }, { flag: "🇩🇪", name: "Almanya" },
+      { flag: "🇬🇧", name: "İngiltere" }, { flag: "🇫🇷", name: "Fransa" },
+      { flag: "🇪🇸", name: "İspanya" }, { flag: "🇮🇹", name: "İtalya" },
+      { flag: "🇯🇵", name: "Japonya" }, { flag: "🇧🇷", name: "Brezilya" },
+      { flag: "🇰🇷", name: "G. Kore" }, { flag: "🇳🇱", name: "Hollanda" }
     ];
 
-    function emptyGrid() {
-      return Array.from({ length: 8 }, () => Array(8).fill(null));
+    const ACCOUNTS_KEY = "satrancoyna_accounts_v1";
+    const CURRENT_USER_KEY = "satrancoyna_current_user_v1";
+
+    function normalizeName(name) {
+      return name.trim().replace(/\s+/g, " ").toLowerCase();
     }
 
-    function buildPuzzleChallenge(puzzleNumber) {
-      const cycle = Math.floor((puzzleNumber - 1) / 100);
-      const idx = (puzzleNumber - 1) % 100;
-      const col = idx % 8;
-
-      if (cycle === 0) {
-        const g = emptyGrid();
-        g[0][col] = { color: "b", type: "k" };
-        if (col > 0) g[1][col - 1] = { color: "b", type: "p" };
-        if (col < 7) g[1][col + 1] = { color: "b", type: "p" };
-        g[2][col] = { color: "w", type: "r" };
-        g[3][col] = { color: "w", type: "k" };
-
-        return {
-          number: puzzleNumber,
-          title: `Günlük Bulmaca #${puzzleNumber}`,
-          coachIntro: `Bu tahtada şah mat kur! Kaleni ${FILES[col]}8 karesine sürerek rakip şahı sıkıştır.`,
-          desc: `Siyah şah ${FILES[col]}8 karesinde. Kaleni ${FILES[col]}8 karesine oynayarak mat yap.`,
-          board: g,
-          targetFrom: { r: 2, c: col },
-          targetTo: { r: 0, c: col },
-          tip: `Hoca diyor ki: ${FILES[col]}6 karesindeki kaleyi ${FILES[col]}8 karesine sür.`,
-          doneMsg: `Harika! Şah mat pozisyonunu kurdun. Günlük Bulmaca #${puzzleNumber} tamamlandı.`
-        };
-      } else {
-        const g = emptyGrid();
-        g[0][col] = { color: "b", type: "k" };
-        g[1][col] = { color: "b", type: "p" };
-        const qCol = (col + 1) % 8;
-        g[1][qCol] = { color: "w", type: "q" };
-        g[3][col] = { color: "w", type: "r" };
-
-        return {
-          number: puzzleNumber,
-          title: `Günlük Bulmaca #${puzzleNumber} (Yeni 100'lük Set)`,
-          coachIntro: `Bu tahtada şah mat yap! Vezirini ${FILES[qCol]}7'den ${FILES[col]}7 karesine oynayarak baskıyı kur.`,
-          desc: `Yeni 100'lük bulmaca seti! ${FILES[qCol]}7 karesindeki vezirini ${FILES[col]}7 karesine oynayarak mat yap.`,
-          board: g,
-          targetFrom: { r: 1, c: qCol },
-          targetTo: { r: 1, c: col },
-          tip: `Hoca diyor ki: Veziri ${FILES[qCol]}7'den ${FILES[col]}7 karesine götür.`,
-          doneMsg: `Süper! Yeni 100'lük setteki Bulmaca #${puzzleNumber} çözüldü.`
-        };
+    function loadAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}");
+      } catch {
+        return {};
       }
     }
 
-    function buildLessonChallenge(lessonNum) {
-      if (lessonNum === 1) {
-        const g = emptyGrid();
-        g[6][4] = { color: "w", type: "p" };
-        g[1][4] = { color: "b", type: "p" };
-        g[7][4] = { color: "w", type: "k" };
-        g[0][4] = { color: "b", type: "k" };
-        return {
-          number: 1,
-          title: "Başlangıç Dersi #1 — Merkezi Kontrol",
-          coachIntro: "Satrançta rakip şahı yemek yerine önce merkezi kontrol ederiz. e2'deki piyonu e4 karesine sür!",
-          desc: "e2 piyonunu e4 karesine oynayarak tahtanın merkezini tut.",
-          board: g,
-          targetFrom: { r: 6, c: 4 },
-          targetTo: { r: 4, c: 4 },
-          tip: "e2 piyonuna tıkla ve e4 karesine sür.",
-          doneMsg: "Doğru! Merkezi kontrol etmek açılışın temelidir. 'Sonraki Ders' ile devam edebilirsin."
-        };
-      } else if (lessonNum === 2) {
-        const g = emptyGrid();
-        g[7][6] = { color: "w", type: "n" };
-        g[7][4] = { color: "w", type: "k" };
-        g[0][4] = { color: "b", type: "k" };
-        return {
-          number: 2,
-          title: "Başlangıç Dersi #2 — Atı Geliştirme",
-          coachIntro: "Taşlarımızı oyuna sokmak çok önemlidir. g1 karesindeki beyaz atı f3 karesine sıçrat!",
-          desc: "g1 atını f3 karesine oynayarak merkeze doğru geliştir.",
-          board: g,
-          targetFrom: { r: 7, c: 6 },
-          targetTo: { r: 5, c: 5 },
-          tip: "g1'deki ata tıkla ve f3 karesine oynat.",
-          doneMsg: "Doğru! At f3 karesinden merkezi destekliyor. 'Sonraki Ders' butonuna basabilirsin."
-        };
-      } else if (lessonNum === 3) {
-        const g = emptyGrid();
-        g[3][4] = { color: "w", type: "q" };
-        g[1][5] = { color: "b", type: "p" };
-        g[0][6] = { color: "b", type: "k" };
-        return {
-          number: 3,
-          title: "Başlangıç Dersi #3 — Vezirle Baskı",
-          coachIntro: "Vezirini e5'ten f6 karesine getirerek rakip şahın çevresine baskı kur!",
-          desc: "e5 vezirini f6 karesine oynayarak rakip şaha baskı yap.",
-          board: g,
-          targetFrom: { r: 3, c: 4 },
-          targetTo: { r: 2, c: 5 },
-          tip: "e5'teki vezire tıkla ve f6 karesine oynat.",
-          doneMsg: "Doğru! f6 karesinden güçlü bir baskı kurdun. 'Sonraki Ders' ile ilerleyebilirsin."
-        };
-      } else {
-        const g = emptyGrid();
-        g[2][5] = { color: "w", type: "r" };
-        g[0][6] = { color: "b", type: "k" };
-        return {
-          number: 4,
-          title: "Başlangıç Dersi #4 — Kale ile Mat Ağı",
-          coachIntro: "Şahı yemek yerine mat etmeyi öğrenelim! f6'daki kaleyi f8 karesine sürerek mat pozisyonu oluştur.",
-          desc: "f6 kalesini f8 karesine oynayarak şah mat yap.",
-          board: g,
-          targetFrom: { r: 2, c: 5 },
-          targetTo: { r: 0, c: 5 },
-          tip: "f6'daki kaleye tıkla ve f8 karesine oynat.",
-          doneMsg: "Doğru! Harika bir mat kurdun. 'Sonraki Ders' ile devam edebilirsin."
-        };
-      }
+    function saveAccounts(accounts) {
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
     }
 
-    function getTodayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    function getCurrentPuzzleNumber() {
-      const firstDayKey = localStorage.getItem("satrancoyna_puzzle_start_day") || getTodayKey();
-      localStorage.setItem("satrancoyna_puzzle_start_day", firstDayKey);
-      const parseDay = (k) => {
-        const [y, m, day] = k.split("-").map(Number);
-        return Math.floor(Date.UTC(y, m - 1, day) / 86400000);
+    function createDefaultProfile(displayName) {
+      return {
+        name: displayName,
+        flag: "🇹🇷",
+        elo: 1200,
+        streak: 1,
+        matScore: 0,
+        history: []
       };
-      return Math.max(0, parseDay(getTodayKey()) - parseDay(firstDayKey)) + 1;
     }
 
-    function getTodayLessonsDoneCount() {
-      const savedDay = localStorage.getItem("satrancoyna_lessons_day") || "";
-      if (savedDay !== getTodayKey()) {
-        localStorage.setItem("satrancoyna_lessons_day", getTodayKey());
-        localStorage.setItem("satrancoyna_lessons_today_count", "0");
-        return 0;
+    let authMode = "register";
+    let currentUserKey = localStorage.getItem(CURRENT_USER_KEY) || "";
+    let activeProfile = null;
+    let soundEnabled = true;
+
+    const authGate = document.getElementById("authGate");
+    const appContainer = document.getElementById("appContainer");
+    const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const authUsernameInput = document.getElementById("authUsernameInput");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const authErrorMsg = document.getElementById("authErrorMsg");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function persistCurrentProfile() {
+      if (!currentUserKey || !activeProfile) return;
+      const accounts = loadAccounts();
+      accounts[currentUserKey] = activeProfile;
+      saveAccounts(accounts);
+    }
+
+    function renderProfileHeader() {
+      if (!activeProfile) {
+        document.getElementById("usernameDisplay").textContent = "Misafir";
+        document.getElementById("flagIcon").textContent = "🇹🇷";
+        document.getElementById("streakValue").textContent = "1";
+        document.getElementById("matScoreValue").textContent = "0";
+        document.getElementById("eloValue").textContent = "1200";
+        document.getElementById("historyTableBody").innerHTML = "";
+        logoutBtn.classList.add("hidden");
+        return;
       }
-      return Number(localStorage.getItem("satrancoyna_lessons_today_count") || "0");
+
+      document.getElementById("usernameDisplay").textContent = activeProfile.name;
+      document.getElementById("flagIcon").textContent = activeProfile.flag || "🇹🇷";
+      document.getElementById("streakValue").textContent = String(activeProfile.streak ?? 1);
+      document.getElementById("matScoreValue").textContent = String(activeProfile.matScore ?? 0);
+      document.getElementById("eloValue").textContent = String(activeProfile.elo ?? 1200);
+      logoutBtn.classList.remove("hidden");
+
+      const tbody = document.getElementById("historyTableBody");
+      if (!activeProfile.history || activeProfile.history.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">Henüz kayıtlı oyun yok.</td></tr>';
+      } else {
+        tbody.innerHTML = activeProfile.history
+          .map((item) => `<tr><td>${item.players}</td><td>${item.mode}</td><td>${item.result}</td><td>${item.moves}</td><td>${item.date}</td></tr>`)
+          .join("");
+      }
     }
 
-    function incrementTodayLessonsDone() {
-      const current = getTodayLessonsDoneCount();
-      const next = Math.min(4, current + 1);
-      localStorage.setItem("satrancoyna_lessons_day", getTodayKey());
-      localStorage.setItem("satrancoyna_lessons_today_count", String(next));
-      return next;
+    function syncAuthVisibility() {
+      const accounts = loadAccounts();
+      if (currentUserKey && accounts[currentUserKey]) {
+        activeProfile = accounts[currentUserKey];
+        authGate.classList.add("hidden");
+        appContainer.classList.remove("hidden");
+        renderProfileHeader();
+      } else {
+        currentUserKey = "";
+        activeProfile = null;
+        localStorage.removeItem(CURRENT_USER_KEY);
+        authGate.classList.remove("hidden");
+        appContainer.classList.add("hidden");
+        renderProfileHeader();
+      }
     }
 
-    let username = localStorage.getItem("satrancoyna_name") || "";
-    let userFlag = localStorage.getItem("satrancoyna_flag") || "🇹🇷";
-    let elo = Number(localStorage.getItem("satrancoyna_elo")) || 1200;
-    let streak = Number(localStorage.getItem("satrancoyna_streak")) || 1;
-    let lastActiveDay = localStorage.getItem("satrancoyna_last_active_day") || getTodayKey();
+    function setAuthMode(mode) {
+      authMode = mode;
+      authErrorMsg.textContent = "";
+      if (mode === "register") {
+        tabRegisterBtn.classList.add("active");
+        tabLoginBtn.classList.remove("active");
+        authSubmitBtn.textContent = "Kayıt Ol";
+      } else {
+        tabLoginBtn.classList.add("active");
+        tabRegisterBtn.classList.remove("active");
+        authSubmitBtn.textContent = "Giriş Yap";
+      }
+    }
+
+    tabRegisterBtn.addEventListener("click", () => setAuthMode("register"));
+    tabLoginBtn.addEventListener("click", () => setAuthMode("login"));
+
+    authSubmitBtn.addEventListener("click", () => {
+      const raw = authUsernameInput.value.trim().replace(/\s+/g, " ");
+      if (!raw) {
+        authErrorMsg.textContent = "Lütfen bir kullanıcı adı yaz.";
+        return;
+      }
+
+      const key = normalizeName(raw);
+      const accounts = loadAccounts();
+
+      if (authMode === "register") {
+        if (accounts[key]) {
+          authErrorMsg.textContent = "Bu ad daha önce alınmış. Başka bir ad seç.";
+          return;
+        }
+        accounts[key] = createDefaultProfile(raw);
+        saveAccounts(accounts);
+        currentUserKey = key;
+        localStorage.setItem(CURRENT_USER_KEY, key);
+        authUsernameInput.value = "";
+        authErrorMsg.textContent = "";
+        syncAuthVisibility();
+      } else {
+        if (!accounts[key]) {
+          authErrorMsg.textContent = "Bu isimle kayıtlı bir hesap bulunamadı.";
+          return;
+        }
+        currentUserKey = key;
+        localStorage.setItem(CURRENT_USER_KEY, key);
+        authUsernameInput.value = "";
+        authErrorMsg.textContent = "";
+        syncAuthVisibility();
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      persistCurrentProfile();
+      currentUserKey = "";
+      activeProfile = null;
+      localStorage.removeItem(CURRENT_USER_KEY);
+      authUsernameInput.value = "";
+      authErrorMsg.textContent = "";
+      syncAuthVisibility();
+    });
+
+    const flagModal = document.getElementById("flagModal");
+    const flagGrid = document.getElementById("flagGrid");
+    document.getElementById("flagBtn").addEventListener("click", () => {
+      flagGrid.innerHTML = COUNTRIES.map(
+        (c) => `<button class="flag-option" type="button" data-flag="${c.flag}"><span style="font-size:1.35rem;">${c.flag}</span><span>${c.name}</span></button>`
+      ).join("");
+      flagModal.classList.remove("hidden");
+    });
+
+    flagGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".flag-option");
+      if (!btn || !activeProfile) return;
+      activeProfile.flag = btn.dataset.flag;
+      persistCurrentProfile();
+      renderProfileHeader();
+      flagModal.classList.add("hidden");
+    });
+
+    document.getElementById("closeFlagModalBtn").addEventListener("click", () => {
+      flagModal.classList.add("hidden");
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "🔊 Ses: Açık" : "🔇 Ses: Kapalı";
+    });
+
+    function buildMiniBoard(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = Array.from({ length: 64 }, (_, i) => {
+        const r = Math.floor(i / 8);
+        const c = i % 8;
+        const cls = (r + c) % 2 === 0 ? "l" : "d";
+        return `<div class="mini-sq ${cls}"></div>`;
+      }).join("");
+    }
+
+    buildMiniBoard("previewDailyPuzzle");
+    buildMiniBoard("previewLesson");
+    buildMiniBoard("previewBot");
+
+    document.querySelectorAll(".time-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".time-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const min = Number(btn.dataset.min || 10);
+        const formatted = `${String(min).padStart(2, "0")}:00`;
+        document.getElementById("whiteClock").textContent = formatted;
+        document.getElementById("blackClock").textContent = formatted;
+      });
+    });
+
+    function showView(viewId) {
+      ["homeView", "gameView", "challengeView"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    document.getElementById("startSelectedBtn").addEventListener("click", () => showView("gameView"));
+    document.querySelectorAll("[data-start-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.startMode;
+        document.getElementById("difficultySection").classList.toggle("hidden", mode === "friend");
+        showView("gameView");
+      });
+    });
+
+    document.getElementById("openBotBtn").addEventListener("click", () => {
+      document.getElementById("difficultySection").classList.remove("hidden");
+      showView("gameView");
+    });
+
+    document.getElementById("openDailyPuzzleBtn").addEventListener("click", () => {
+      document.getElementById("challengeTitle").textContent = "Günlük Bulmaca";
+      document.getElementById("challengeDesc").textContent = "Tahtadaki şah mat veya taktik hamleyi bul.";
+      showView("challengeView");
+    });
+
+    document.getElementById("openLessonBtn").addEventListener("click", () => {
+      document.getElementById("challengeTitle").textContent = "Başlangıç Dersi";
+      document.getElementById("challengeDesc").textContent = "Eğitmen adımlarını takip ederek doğru hamleyi yap.";
+      showView("challengeView");
+    });
+
+    document.getElementById("backHomeBtn").addEventListener("click", () => showView("homeView"));
+    document.getElementById("challengeBackBtn").addEventListener("click", () => showView("homeView"));
+
+    document.querySelectorAll(".diff-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".diff-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    syncAuthVisibility();
   </script>
 </body>
 </html>
