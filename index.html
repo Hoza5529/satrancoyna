@@ -476,6 +476,28 @@
     .square.light { background: var(--board-light); color: #8f623e; }
     .square.dark { background: var(--board-dark); color: #f6e4c6; }
 
+    .coord-rank {
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .coord-file {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
     .square.selected {
       outline: 3px solid var(--select);
       outline-offset: -3px;
@@ -571,13 +593,6 @@
     .action-btn.primary {
       background: var(--red-accent);
       border-color: var(--red-accent);
-    }
-
-    .action-btn.success {
-      background: var(--green);
-      border-color: var(--green);
-      color: #ffffff;
-      font-weight: 800;
     }
 
     .status-box, .coach-box, .moves-list {
@@ -815,7 +830,7 @@
           <div class="status-box" id="statusBox">Sıra: <strong>Beyaz</strong> • Hamleni yap!</div>
 
           <div class="coach-box hidden" id="coachBox">
-            <div id="coachText">Eğitmen hazır! Hamleni değerlendirip sıramı bekleyeceğim.</div>
+            <div id="coachText">Eğitmen hazır! İlk hamleni yapabilirsin.</div>
             <div style="margin-top:8px;">
               <div class="section-title" style="margin-bottom:4px;">Hoca Bekleme Süresi</div>
               <div class="delay-row">
@@ -889,6 +904,60 @@
 
     const ACCOUNTS_KEY = "satrancoyna_accounts_v1";
     const CURRENT_USER_KEY = "satrancoyna_current_user_v1";
+
+    const COACH_COMMENTS = {
+      centerPawn: [
+        "Merkeze piyon koymak harika bir fikir! Oyunu buradan yönetebilirsin.",
+        "Güzel hamle! Merkez karelerini kontrol etmek taşlarına alan açar.",
+        "Piyonu merkeze getirmen çok doğru, açılışın en temel kurallarından biri.",
+        "Merkez kontrolü için sağlam bir adım! Bu şekilde devam et."
+      ],
+      capture: [
+        "Harika bir taş alış! Taş üstünlüğünü artırmak çok işine yarayacak.",
+        "Güzel görüş! Rakibin korumasız veya değerli taşını iyi yakaladın.",
+        "Bu hamlen çok iyiydi, materyal kazandın.",
+        "Taşları değişmek veya kazanmak için yerinde bir karar verdin."
+      ],
+      check: [
+        "Şah çektin! Rakibin planlarını bozmak için güzel bir baskı.",
+        "Tehditleri iyi kullanıyorsun, şah çekmek oyunu canlandırır.",
+        "Çok keskin bir hamle! Şahı sıkıştırmaya devam et."
+      ],
+      develop: [
+        "Taşlarını oyuna sokmak çok güzel bir fikir, böyle devam et.",
+        "Aktif bir gelişim hamlesi! Taşların ne kadar hareketliyse o kadar güçlüsün.",
+        "At ve filleri erken çıkarmak oyunu kolaylaştırır, çok iyi gidiyorsun.",
+        "Bu hamlen çok iyiydi, pozisyonunu güçlendirdin."
+      ],
+      defend: [
+        "Tehditleri savurduğunu görmek hoşuma gidiyor! Çok dikkatli oynuyorsun.",
+        "Harika savunma! Şahını ve taşlarını güvende tutmak en önemlisi.",
+        "Rakibin baskısını sakin bir şekilde püskürttün, tebrikler."
+      ],
+      general: [
+        "Bu hamlen çok iyiydi, sakin ve planlı oynuyorsun.",
+        "Güzel fikir! Bakalım rakip buna nasıl karşılık verecek.",
+        "İlginç ve mantıklı bir tercih, oyunu dikkatle takip ediyorsun.",
+        "Fena değil! Tahtadaki tüm tehditlere göz atmaya devam et."
+      ]
+    };
+
+    function pickRandom(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function getCoachFeedback({ moving, targetSquare, captured, gaveCheck, wasInCheck }) {
+      if (wasInCheck) return pickRandom(COACH_COMMENTS.defend);
+      if (gaveCheck) return pickRandom(COACH_COMMENTS.check);
+      if (captured) return pickRandom(COACH_COMMENTS.capture);
+      if (moving.type === "p" && ["e4", "d4", "e5", "d5"].includes(targetSquare)) {
+        return pickRandom(COACH_COMMENTS.centerPawn);
+      }
+      if (moving.type === "n" || moving.type === "b") {
+        return pickRandom(COACH_COMMENTS.develop);
+      }
+      return pickRandom(COACH_COMMENTS.general);
+    }
 
     function normalizeName(name) {
       return name.trim().replace(/\s+/g, " ").toLowerCase();
@@ -1153,7 +1222,7 @@
         document.querySelectorAll(".delay-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         coachDelayMs = Number(btn.dataset.delay || 2000);
-        const msg = `Hoca bekleme süresi ${(coachDelayMs / 1000).toFixed(0)} saniye olarak ayarlandı.`;
+        const msg = "Eğitmen ayarları güncellendi.";
         document.getElementById("coachText").textContent = msg;
         speakCoach(msg);
       });
@@ -1356,6 +1425,21 @@
       renderProfileHeader();
     }
 
+    function addCoords(sq, r, c) {
+      if (c === 0) {
+        const rankLabel = document.createElement("span");
+        rankLabel.className = "coord-rank";
+        rankLabel.textContent = String(8 - r);
+        sq.appendChild(rankLabel);
+      }
+      if (r === 7) {
+        const fileLabel = document.createElement("span");
+        fileLabel.className = "coord-file";
+        fileLabel.textContent = FILES[c];
+        sq.appendChild(fileLabel);
+      }
+    }
+
     function renderBoard() {
       const boardEl = document.getElementById("board");
       boardEl.innerHTML = "";
@@ -1381,6 +1465,8 @@
             if (board[r][c]) sq.classList.add("capture-ring");
             else sq.classList.add("move-dot");
           }
+
+          addCoords(sq, r, c);
 
           const piece = board[r][c];
           if (piece) {
@@ -1409,6 +1495,11 @@
     }
 
     function executeMove(fr, fc, tr, tc) {
+      const wasInCheck = isKingInCheck(board, turn);
+      const moving = { ...board[fr][fc] };
+      const captured = board[tr][tc];
+      const targetSqName = coordName(tr, tc);
+
       undoStack.push({
         board: cloneBoard(board),
         turn,
@@ -1419,8 +1510,6 @@
         gameOver
       });
 
-      const moving = { ...board[fr][fc] };
-      const captured = board[tr][tc];
       if (captured) {
         if (captured.color === "w") capturedW.push(captured.type);
         else capturedB.push(captured.type);
@@ -1439,7 +1528,7 @@
       board[fr][fc] = null;
       lastMove = { fr, fc, tr, tc };
       hintMove = null;
-      const moveStr = `${coordName(fr, fc)}-${coordName(tr, tc)}`;
+      const moveStr = `${coordName(fr, fc)}-${targetSqName}`;
       moveHistory.push(moveStr);
       turn = turn === "w" ? "b" : "w";
       selected = null;
@@ -1486,9 +1575,15 @@
 
       if (!gameOver && (gameMode === "bot" || gameMode === "coach") && turn === "b") {
         if (gameMode === "coach") {
-          const note = `${moveStr} hamleni gördüm. ${(coachDelayMs / 1000).toFixed(0)} saniye içinde cevabımı oynayacağım.`;
-          document.getElementById("coachText").textContent = note;
-          speakCoach(note);
+          const feedback = getCoachFeedback({
+            moving,
+            targetSquare: targetSqName,
+            captured,
+            gaveCheck: inCheck,
+            wasInCheck
+          });
+          document.getElementById("coachText").textContent = feedback;
+          speakCoach(feedback);
         }
         clearTimeout(coachTimer);
         const waitTime = gameMode === "coach" ? coachDelayMs : 260;
@@ -1567,7 +1662,7 @@
       document.getElementById("coachBox").classList.toggle("hidden", gameMode !== "coach");
       document.getElementById("difficultySection").classList.toggle("hidden", gameMode === "friend");
       if (gameMode === "coach") {
-        const intro = `Eğitmen hazır. Bekleme süresi ${(coachDelayMs / 1000).toFixed(0)} saniye. İlk hamleni yapabilirsin.`;
+        const intro = "Eğitmen hazır! Merkez kontrolüne dikkat ederek ilk hamleni yapabilirsin.";
         document.getElementById("coachText").textContent = intro;
         speakCoach(intro);
       }
@@ -1630,7 +1725,7 @@
         challengeBoardData[2][4] = { color: "w", type: "r" };
         challengeTarget = { fr: 2, fc: 4, tr: 0, tc: 4 };
         currentTipText = "e6 kalesini e8 karesine oynayarak mat yap.";
-        const speech = "Siyah şah e8'de; kaleni e8'e sürerek şah mat kur!";
+        const speech = "Siyah şah e8 karesinde. Kaleni e8'e sürerek şah mat kur!";
         document.getElementById("challengeTitle").textContent = "🧩 Günlük Bulmaca";
         document.getElementById("challengeCoachSpeech").textContent = speech;
         document.getElementById("challengeDesc").textContent = "Beyaz kaleyle tek hamlede mat pozisyonu oluştur.";
@@ -1642,7 +1737,7 @@
         challengeBoardData[0][4] = { color: "b", type: "k" };
         challengeTarget = { fr: 6, fc: 4, tr: 4, tc: 4 };
         currentTipText = "e2 piyonunu e4 karesine sürerek merkezi kontrol et.";
-        const speech = "Açılışta merkezi tutmak önemlidir. e2 piyonunu e4'e oynat!";
+        const speech = "Merkeze piyon koymak çok iyi bir fikirdir. e2 piyonunu e4 karesine oynat!";
         document.getElementById("challengeTitle").textContent = "🎓 Başlangıç Dersi";
         document.getElementById("challengeCoachSpeech").textContent = speech;
         document.getElementById("challengeDesc").textContent = "e2'deki piyonu e4 karesine sür.";
@@ -1662,6 +1757,7 @@
           if (challengeSel && challengeSel.r === r && challengeSel.c === c) {
             sq.classList.add("selected");
           }
+          addCoords(sq, r, c);
           const p = challengeBoardData[r][c];
           if (p) {
             const s = document.createElement("span");
