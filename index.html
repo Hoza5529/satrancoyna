@@ -91,7 +91,7 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -536,7 +536,7 @@
       font-weight: 700;
     }
 
-    .back-home-btn, .diff-btn, .action-btn {
+    .back-home-btn, .diff-btn, .action-btn, .delay-btn {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -546,7 +546,7 @@
       cursor: pointer;
     }
 
-    .diff-row, .actions-row {
+    .diff-row, .actions-row, .delay-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
@@ -560,6 +560,12 @@
       background: #9e2224;
       border-color: #ef484a;
       color: #ffffff;
+    }
+
+    .delay-btn.active {
+      background: #1d4d48;
+      border-color: var(--hint);
+      color: #e4fffc;
     }
 
     .action-btn.primary {
@@ -589,8 +595,14 @@
       color: #d6fffb;
     }
 
-    .coach-box button {
+    .coach-actions {
+      display: flex;
+      gap: 8px;
       margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .coach-box button {
       background: var(--hint);
       color: #072825;
       border: none;
@@ -598,6 +610,12 @@
       border-radius: 6px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .coach-box button.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #d6fffb;
+      border: 1px solid rgba(46, 196, 182, 0.4);
     }
 
     .moves-list {
@@ -668,7 +686,8 @@
       <div class="badge">🔥 <span id="streakValue">1</span> Günlük Seri</div>
       <div class="badge">Taş Puanı: <strong id="matScoreValue">0</strong></div>
       <div class="badge">Elo: <strong id="eloValue">1200</strong></div>
-      <button class="icon-btn" id="soundToggleBtn" type="button">🔊 Ses: Açık</button>
+      <button class="icon-btn" id="soundToggleBtn" type="button">🔊 Oyun Sesi: Açık</button>
+      <button class="icon-btn" id="headerVoiceBtn" type="button">🗣️ Hoca Sesi: Açık</button>
       <button class="icon-btn hidden" id="logoutBtn" type="button">Çıkış Yap</button>
     </div>
   </header>
@@ -796,8 +815,19 @@
           <div class="status-box" id="statusBox">Sıra: <strong>Beyaz</strong> • Hamleni yap!</div>
 
           <div class="coach-box hidden" id="coachBox">
-            <div id="coachText">Eğitmen hazır! İpucu almak için butona basabilirsin.</div>
-            <button id="hintBtn" type="button">İpucu Ver</button>
+            <div id="coachText">Eğitmen hazır! Hamleni değerlendirip sıramı bekleyeceğim.</div>
+            <div style="margin-top:8px;">
+              <div class="section-title" style="margin-bottom:4px;">Hoca Bekleme Süresi</div>
+              <div class="delay-row">
+                <button class="delay-btn" data-delay="1000" type="button">1 sn</button>
+                <button class="delay-btn active" data-delay="2000" type="button">2 sn</button>
+                <button class="delay-btn" data-delay="3000" type="button">3 sn</button>
+              </div>
+            </div>
+            <div class="coach-actions">
+              <button id="hintBtn" type="button">İpucu Ver</button>
+              <button id="coachVoiceBtn" class="secondary" type="button">🗣️ Hoca Sesi: Açık</button>
+            </div>
           </div>
 
           <div class="actions-row">
@@ -891,6 +921,84 @@
     let currentUserKey = localStorage.getItem(CURRENT_USER_KEY) || "";
     let activeProfile = null;
     let soundEnabled = true;
+    let coachVoiceEnabled = true;
+    let coachDelayMs = 2000;
+    let coachTimer = null;
+    let audioCtx = null;
+
+    function playSoundEffect(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        if (type === "capture") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.14);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        } else if (type === "check") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.16);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        } else if (type === "end") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(392, now);
+          osc.frequency.setValueAtTime(523.25, now + 0.12);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(190, now + 0.08);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        }
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.34);
+      } catch {}
+    }
+
+    function speakCoach(text) {
+      if (!coachVoiceEnabled || !text) return;
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "tr-TR";
+        utter.rate = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch {}
+    }
+
+    function syncVoiceButtons() {
+      const label = coachVoiceEnabled ? "🗣️ Hoca Sesi: Açık" : "🔇 Hoca Sesi: Kapalı";
+      document.getElementById("headerVoiceBtn").textContent = label;
+      document.getElementById("coachVoiceBtn").textContent = label;
+    }
+
+    function toggleCoachVoice() {
+      coachVoiceEnabled = !coachVoiceEnabled;
+      if (!coachVoiceEnabled && "speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+      syncVoiceButtons();
+    }
 
     const authGate = document.getElementById("authGate");
     const appContainer = document.getElementById("appContainer");
@@ -1000,6 +1108,7 @@
     });
 
     logoutBtn.addEventListener("click", () => {
+      clearTimeout(coachTimer);
       persistCurrentProfile();
       currentUserKey = "";
       activeProfile = null;
@@ -1033,7 +1142,21 @@
 
     document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
       soundEnabled = !soundEnabled;
-      e.target.textContent = soundEnabled ? "🔊 Ses: Açık" : "🔇 Ses: Kapalı";
+      e.target.textContent = soundEnabled ? "🔊 Oyun Sesi: Açık" : "🔇 Oyun Sesi: Kapalı";
+    });
+
+    document.getElementById("headerVoiceBtn").addEventListener("click", toggleCoachVoice);
+    document.getElementById("coachVoiceBtn").addEventListener("click", toggleCoachVoice);
+
+    document.querySelectorAll(".delay-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".delay-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        coachDelayMs = Number(btn.dataset.delay || 2000);
+        const msg = `Hoca bekleme süresi ${(coachDelayMs / 1000).toFixed(0)} saniye olarak ayarlandı.`;
+        document.getElementById("coachText").textContent = msg;
+        speakCoach(msg);
+      });
     });
 
     function createInitialBoard() {
@@ -1201,8 +1324,11 @@
         if (whiteSec <= 0 || blackSec <= 0) {
           gameOver = true;
           clearInterval(clockInterval);
+          playSoundEffect("end");
           const winner = whiteSec <= 0 ? "Siyah" : "Beyaz";
+          const endMsg = `Süre bitti! Kazanan: ${winner}.`;
           document.getElementById("statusBox").innerHTML = `Süre bitti! Kazanan: <strong>${winner}</strong>.`;
+          speakCoach(endMsg);
           recordGameResult(winner === "Beyaz" ? "Kazandı (Süre)" : "Kaybetti (Süre)");
         }
       }, 1000);
@@ -1215,7 +1341,7 @@
       const modeLabel = gameMode === "bot" ? `Bot (${difficulty})` : gameMode === "coach" ? "Eğitmen" : "Arkadaş";
       activeProfile.history = activeProfile.history || [];
       activeProfile.history.unshift({
-        players: `${activeProfile.name} vs ${gameMode === "friend" ? "Arkadaş" : "Bot"}`,
+        players: `${activeProfile.name} vs ${gameMode === "friend" ? "Arkadaş" : gameMode === "coach" ? "Eğitmen" : "Bot"}`,
         mode: `${modeLabel} • ${selectedMinutes}dk`,
         result: resultText,
         moves: `${moveHistory.length} hamle`,
@@ -1313,7 +1439,8 @@
       board[fr][fc] = null;
       lastMove = { fr, fc, tr, tc };
       hintMove = null;
-      moveHistory.push(`${coordName(fr, fc)}-${coordName(tr, tc)}`);
+      const moveStr = `${coordName(fr, fc)}-${coordName(tr, tc)}`;
+      moveHistory.push(moveStr);
       turn = turn === "w" ? "b" : "w";
       selected = null;
       legalForSelected = [];
@@ -1330,26 +1457,42 @@
       })();
 
       const inCheck = isKingInCheck(board, turn);
+
       if (!hasAnyMove) {
         gameOver = true;
         clearInterval(clockInterval);
+        playSoundEffect("end");
         if (inCheck) {
           const winner = turn === "w" ? "Siyah" : "Beyaz";
+          const endText = `Şah mat! Kazanan: ${winner}.`;
           document.getElementById("statusBox").innerHTML = `Şah mat! Kazanan: <strong>${winner}</strong>.`;
+          speakCoach(endText);
           recordGameResult(winner === "Beyaz" ? "Kazandı (Mat)" : "Kaybetti (Mat)");
         } else {
           document.getElementById("statusBox").innerHTML = "Pat! Oyun <strong>berabere</strong> bitti.";
+          speakCoach("Pat! Oyun berabere bitti.");
           recordGameResult("Berabere");
         }
       } else {
+        if (inCheck) playSoundEffect("check");
+        else if (captured) playSoundEffect("capture");
+        else playSoundEffect("move");
+
         document.getElementById("statusBox").innerHTML =
           `Sıra: <strong>${turn === "w" ? "Beyaz" : "Siyah"}</strong>${inCheck ? " • <strong>Şah!</strong>" : ""}`;
       }
 
       renderBoard();
 
-      if (!gameOver && gameMode === "bot" && turn === "b") {
-        setTimeout(makeBotMove, 260);
+      if (!gameOver && (gameMode === "bot" || gameMode === "coach") && turn === "b") {
+        if (gameMode === "coach") {
+          const note = `${moveStr} hamleni gördüm. ${(coachDelayMs / 1000).toFixed(0)} saniye içinde cevabımı oynayacağım.`;
+          document.getElementById("coachText").textContent = note;
+          speakCoach(note);
+        }
+        clearTimeout(coachTimer);
+        const waitTime = gameMode === "coach" ? coachDelayMs : 260;
+        coachTimer = setTimeout(makeBotMove, waitTime);
       }
     }
 
@@ -1379,7 +1522,7 @@
 
     function onSquareClick(r, c) {
       if (gameOver) return;
-      if (gameMode === "bot" && turn !== "w") return;
+      if ((gameMode === "bot" || gameMode === "coach") && turn !== "w") return;
 
       const piece = board[r][c];
       if (selected) {
@@ -1402,6 +1545,7 @@
 
     function resetGameState() {
       clearInterval(clockInterval);
+      clearTimeout(coachTimer);
       board = createInitialBoard();
       turn = "w";
       selected = null;
@@ -1417,11 +1561,16 @@
       blackSec = selectedMinutes * 60;
       document.getElementById("statusBox").innerHTML = "Sıra: <strong>Beyaz</strong> • Hamleni yap!";
       document.getElementById("topPlayerLabel").textContent =
-        gameMode === "friend" ? "Siyah • Arkadaş" : `Siyah • Bot (${difficulty})`;
+        gameMode === "friend" ? "Siyah • Arkadaş" : gameMode === "coach" ? "Siyah • Eğitmen" : `Siyah • Bot (${difficulty})`;
       document.getElementById("bottomPlayerLabel").textContent =
         `Beyaz • ${activeProfile ? activeProfile.name : "Sen"}`;
       document.getElementById("coachBox").classList.toggle("hidden", gameMode !== "coach");
       document.getElementById("difficultySection").classList.toggle("hidden", gameMode === "friend");
+      if (gameMode === "coach") {
+        const intro = `Eğitmen hazır. Bekleme süresi ${(coachDelayMs / 1000).toFixed(0)} saniye. İlk hamleni yapabilirsin.`;
+        document.getElementById("coachText").textContent = intro;
+        speakCoach(intro);
+      }
       renderBoard();
       startClockTimer();
     }
@@ -1433,8 +1582,9 @@
             const ms = getLegalMoves(board, r, c);
             if (ms.length) {
               hintMove = { fr: r, fc: c, tr: ms[0].r, tc: ms[0].c };
-              document.getElementById("coachText").textContent =
-                `İpucu: ${coordName(r, c)} taşını ${coordName(ms[0].r, ms[0].c)} karesine oynayabilirsin.`;
+              const msg = `İpucu: ${coordName(r, c)} taşını ${coordName(ms[0].r, ms[0].c)} karesine oynayabilirsin.`;
+              document.getElementById("coachText").textContent = msg;
+              speakCoach(msg);
               renderBoard();
               return;
             }
@@ -1445,7 +1595,8 @@
 
     document.getElementById("newGameBtn").addEventListener("click", resetGameState);
     document.getElementById("undoBtn").addEventListener("click", () => {
-      const steps = gameMode === "bot" ? 2 : 1;
+      clearTimeout(coachTimer);
+      const steps = (gameMode === "bot" || gameMode === "coach") ? 2 : 1;
       for (let i = 0; i < steps && undoStack.length > 0; i++) {
         const snap = undoStack.pop();
         board = snap.board;
@@ -1479,9 +1630,11 @@
         challengeBoardData[2][4] = { color: "w", type: "r" };
         challengeTarget = { fr: 2, fc: 4, tr: 0, tc: 4 };
         currentTipText = "e6 kalesini e8 karesine oynayarak mat yap.";
+        const speech = "Siyah şah e8'de; kaleni e8'e sürerek şah mat kur!";
         document.getElementById("challengeTitle").textContent = "🧩 Günlük Bulmaca";
-        document.getElementById("challengeCoachSpeech").textContent = "Siyah şah e8'de; kaleni e8'e sürerek şah mat kur!";
+        document.getElementById("challengeCoachSpeech").textContent = speech;
         document.getElementById("challengeDesc").textContent = "Beyaz kaleyle tek hamlede mat pozisyonu oluştur.";
+        speakCoach(speech);
       } else {
         challengeBoardData[6][4] = { color: "w", type: "p" };
         challengeBoardData[1][4] = { color: "b", type: "p" };
@@ -1489,9 +1642,11 @@
         challengeBoardData[0][4] = { color: "b", type: "k" };
         challengeTarget = { fr: 6, fc: 4, tr: 4, tc: 4 };
         currentTipText = "e2 piyonunu e4 karesine sürerek merkezi kontrol et.";
+        const speech = "Açılışta merkezi tutmak önemlidir. e2 piyonunu e4'e oynat!";
         document.getElementById("challengeTitle").textContent = "🎓 Başlangıç Dersi";
-        document.getElementById("challengeCoachSpeech").textContent = "Açılışta merkezi tutmak önemlidir. e2 piyonunu e4'e oynat!";
+        document.getElementById("challengeCoachSpeech").textContent = speech;
         document.getElementById("challengeDesc").textContent = "e2'deki piyonu e4 karesine sür.";
+        speakCoach(speech);
       }
       document.getElementById("challengeStatus").textContent = "Taşını seç ve hedef kareye tıkla.";
       renderChallengeBoard();
@@ -1525,10 +1680,13 @@
                 challengeBoardData[r][c] = challengeBoardData[challengeSel.r][challengeSel.c];
                 challengeBoardData[challengeSel.r][challengeSel.c] = null;
                 challengeSel = null;
+                playSoundEffect("end");
                 document.getElementById("challengeStatus").innerHTML = "<strong>Tebrikler! Doğru hamle.</strong>";
+                speakCoach("Tebrikler, doğru hamleyi yaptın!");
                 renderChallengeBoard();
                 return;
               }
+              playSoundEffect("move");
               challengeSel = null;
             } else if (p && p.color === "w") {
               challengeSel = { r, c };
@@ -1546,6 +1704,7 @@
     });
     document.getElementById("challengeTipBtn").addEventListener("click", () => {
       document.getElementById("challengeStatus").textContent = "İpucu: " + currentTipText;
+      speakCoach("İpucu: " + currentTipText);
     });
 
     function buildMiniBoard(containerId) {
@@ -1566,6 +1725,7 @@
     buildMiniBoard("previewDailyPuzzle");
     buildMiniBoard("previewLesson");
     buildMiniBoard("previewBot");
+    syncVoiceButtons();
 
     document.querySelectorAll(".time-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1582,7 +1742,10 @@
       ["homeView", "gameView", "challengeView"].forEach((id) => {
         document.getElementById(id).classList.toggle("hidden", id !== viewId);
       });
-      if (viewId !== "gameView") clearInterval(clockInterval);
+      if (viewId !== "gameView") {
+        clearInterval(clockInterval);
+        clearTimeout(coachTimer);
+      }
     }
 
     document.getElementById("startSelectedBtn").addEventListener("click", () => {
@@ -1624,7 +1787,7 @@
         btn.classList.add("active");
         difficulty = btn.dataset.diff || "medium";
         document.getElementById("topPlayerLabel").textContent =
-          gameMode === "friend" ? "Siyah • Arkadaş" : `Siyah • Bot (${difficulty})`;
+          gameMode === "friend" ? "Siyah • Arkadaş" : gameMode === "coach" ? "Siyah • Eğitmen" : `Siyah • Bot (${difficulty})`;
       });
     });
 
