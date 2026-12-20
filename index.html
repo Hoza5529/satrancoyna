@@ -64,20 +64,11 @@
       font-size: 1.3rem;
     }
 
-    .username-btn {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid transparent;
+    .username-label {
       font-size: 1.05rem;
       font-weight: 700;
       padding: 4px 8px;
       border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .username-btn:hover {
-      background: var(--panel-2);
-      border-color: var(--border);
     }
 
     .flag-btn {
@@ -131,6 +122,56 @@
 
     .icon-btn:hover {
       border-color: var(--green);
+    }
+
+    .auth-gate {
+      max-width: 440px;
+      margin: 56px auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .auth-tab-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .auth-error {
+      color: #f06d6d;
+      font-size: 0.9rem;
+      min-height: 20px;
     }
 
     .container {
@@ -195,8 +236,8 @@
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 15px;
-      font-size: 1.15rem;
+      padding: 14px;
+      font-size: 1.08rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 0 #536e3a;
@@ -340,10 +381,6 @@
       border-bottom: 1px solid #302e2b;
     }
 
-    .res-win { color: #8ad662; font-weight: 700; }
-    .res-loss { color: #f06d6d; font-weight: 700; }
-    .res-draw { color: #ffd166; font-weight: 700; }
-
     .game-layout, .challenge-layout {
       display: grid;
       grid-template-columns: minmax(280px, 560px) minmax(300px, 1fr);
@@ -392,9 +429,9 @@
     }
 
     .captured {
-      font-size: 1.05rem;
-      letter-spacing: 2px;
+      font-size: 1rem;
       min-height: 20px;
+      color: var(--muted);
     }
 
     .clock {
@@ -436,54 +473,23 @@
       cursor: pointer;
     }
 
-    .square.light {
-      background: var(--board-light);
-      color: #8f623e;
+    .square.light { background: var(--board-light); color: #8f623e; }
+    .square.dark { background: var(--board-dark); color: #f6e4c6; }
+
+    .square.selected {
+      outline: 3px solid var(--select);
+      outline-offset: -3px;
+      filter: brightness(1.06);
     }
 
-    .square.dark {
-      background: var(--board-dark);
-      color: #f6e4c6;
+    .square.last-move {
+      box-shadow: inset 0 0 0 4px rgba(255, 209, 102, 0.8);
     }
 
-    .coord-rank {
-      position: absolute;
-      top: 3px;
-      left: 5px;
-      font-size: clamp(0.68rem, 1.35vw, 0.88rem);
-      font-weight: 800;
-      line-height: 1;
-      pointer-events: none;
+    .square.hint-square {
+      box-shadow: inset 0 0 0 4px var(--hint);
     }
 
-    .coord-file {
-      position: absolute;
-      bottom: 3px;
-      right: 5px;
-      font-size: clamp(0.68rem, 1.35vw, 0.88rem);
-      font-weight: 800;
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .square.selected { outline: 3px solid var(--select); outline-offset: -3px; filter: brightness(1.06); }
-    .square.last-move { box-shadow: inset 0 0 0 4px rgba(255, 209, 102, 0.8); }
-    .square.hint-from { box-shadow: inset 0 0 0 4px rgba(46, 196, 182, 0.85); }
-    .square.hint-to::after {
-      content: "★";
-      position: absolute;
-      top: 4px;
-      right: 6px;
-      font-size: 0.8rem;
-      color: #064e48;
-      background: var(--hint);
-      border-radius: 50%;
-      width: 17px;
-      height: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
     .square.move-dot::before {
       content: "";
       width: 28%;
@@ -492,7 +498,10 @@
       background: rgba(35, 25, 18, 0.36);
       position: absolute;
     }
-    .square.capture-ring { box-shadow: inset 0 0 0 5px rgba(35, 25, 18, 0.52); }
+
+    .square.capture-ring {
+      box-shadow: inset 0 0 0 5px rgba(35, 25, 18, 0.55);
+    }
 
     .piece-white {
       color: #ffffff;
@@ -500,6 +509,7 @@
       text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
       line-height: 1;
     }
+
     .piece-black {
       color: #26221e;
       -webkit-text-stroke: 0.8px #111111;
@@ -517,20 +527,6 @@
       gap: 14px;
     }
 
-    .back-home-btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .back-home-btn:hover {
-      border-color: var(--green);
-    }
-
     .section-title {
       font-size: 0.82rem;
       text-transform: uppercase;
@@ -540,75 +536,30 @@
       font-weight: 700;
     }
 
-    .diff-row {
+    .back-home-btn, .diff-btn, .action-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .diff-row, .actions-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .diff-btn, .action-btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
+    .actions-row {
+      grid-template-columns: 1fr 1fr;
     }
 
     .diff-btn.active {
       background: #9e2224;
       border-color: #ef484a;
       color: #ffffff;
-    }
-
-    .status-box {
-      background: var(--panel-2);
-      border-left: 4px solid var(--board-dark);
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      line-height: 1.45;
-    }
-
-    .coach-box {
-      background: rgba(46, 196, 182, 0.1);
-      border: 1px solid rgba(46, 196, 182, 0.45);
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      color: #d6fffb;
-    }
-
-    .coach-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .coach-box button {
-      background: var(--hint);
-      color: #072825;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .coach-box button.secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: #d6fffb;
-      border: 1px solid rgba(46, 196, 182, 0.4);
-    }
-
-    .actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
     }
 
     .action-btn.primary {
@@ -623,43 +574,35 @@
       font-weight: 800;
     }
 
-    .moves-list {
+    .status-box, .coach-box, .moves-list {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 12px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .coach-box {
+      background: rgba(46, 196, 182, 0.1);
+      border-color: rgba(46, 196, 182, 0.45);
+      color: #d6fffb;
+    }
+
+    .coach-box button {
+      margin-top: 8px;
+      background: var(--hint);
+      color: #072825;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .moves-list {
       max-height: 165px;
       overflow-y: auto;
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
-    .online-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .online-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .online-row input {
-      flex: 1;
-      min-width: 110px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #1b1a17;
-      color: var(--text);
-      text-transform: uppercase;
-      font-weight: 700;
     }
 
     .modal-overlay {
@@ -685,20 +628,6 @@
       gap: 14px;
     }
 
-    .modal h2 {
-      font-size: 1.25rem;
-    }
-
-    .modal input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 1rem;
-    }
-
     .flag-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -719,11 +648,6 @@
       font-size: 0.8rem;
     }
 
-    .flag-option:hover {
-      border-color: var(--green);
-      background: var(--panel-hover);
-    }
-
     .hidden {
       display: none !important;
     }
@@ -733,8 +657,8 @@
   <header>
     <div class="profile-bar">
       <div class="avatar">♙</div>
-      <button class="username-btn" id="usernameBtn" title="Adını değiştirmek için tıkla">Oyuncu</button>
-      <button class="flag-btn" id="flagBtn" title="Ülke bayrağını seç">
+      <span class="username-label" id="usernameDisplay">Misafir</span>
+      <button class="flag-btn" id="flagBtn" type="button" title="Ülke bayrağını seç">
         <span id="flagIcon">🇹🇷</span>
         <span style="font-size:0.75rem;">▾</span>
       </button>
@@ -745,18 +669,33 @@
       <div class="badge">Taş Puanı: <strong id="matScoreValue">0</strong></div>
       <div class="badge">Elo: <strong id="eloValue">1200</strong></div>
       <button class="icon-btn" id="soundToggleBtn" type="button">🔊 Ses: Açık</button>
+      <button class="icon-btn hidden" id="logoutBtn" type="button">Çıkış Yap</button>
     </div>
   </header>
 
-  <main class="container">
+  <section id="authGate" class="auth-gate">
+    <h2>satrançoyna.com</h2>
+    <p style="color:var(--muted); font-size:0.92rem;">
+      Kayıt ol veya mevcut hesabınla giriş yap. Kayıt olan ad bir daha başkasının kaydı için kullanılamaz.
+    </p>
+    <div class="auth-tabs">
+      <button class="auth-tab-btn active" id="tabRegisterBtn" type="button">Kayıt Ol</button>
+      <button class="auth-tab-btn" id="tabLoginBtn" type="button">Giriş Yap</button>
+    </div>
+    <input class="auth-input" type="text" id="authUsernameInput" maxlength="20" placeholder="Kullanıcı adı yaz..." />
+    <div class="auth-error" id="authErrorMsg"></div>
+    <button class="start-btn" id="authSubmitBtn" type="button">Kayıt Ol</button>
+  </section>
+
+  <main class="container hidden" id="appContainer">
     <section id="homeView">
       <div class="home-top">
         <div class="left-menu">
           <div class="left-title">Süre Seç ve Başla</div>
           <div class="time-row">
-            <button class="time-btn" data-min="2">2 dk</button>
-            <button class="time-btn" data-min="5">5 dk</button>
-            <button class="time-btn active" data-min="10">10 dk</button>
+            <button class="time-btn" data-min="2" type="button">2 dk</button>
+            <button class="time-btn" data-min="5" type="button">5 dk</button>
+            <button class="time-btn active" data-min="10" type="button">10 dk</button>
           </div>
           <button class="start-btn" id="startSelectedBtn" type="button">Oyunu Başlat</button>
 
@@ -769,27 +708,24 @@
           <button class="menu-action-btn" data-start-mode="bot" type="button">
             <span>🤖</span> Botlarla Karşı Oyna
           </button>
-          <button class="menu-action-btn" data-start-mode="online" type="button">
-            <span>🌐</span> Çevrimiçi Mod (Oda)
-          </button>
         </div>
 
         <div class="cards-grid">
           <div class="feature-card">
             <div class="mini-board-preview" id="previewDailyPuzzle"></div>
             <div class="card-body">
-              <div class="card-title" id="dailyPuzzleTitle">🧩 Günlük Bulmaca #1</div>
-              <div class="card-sub" id="dailyPuzzleSub">Eğitmen eşliğinde tahtada çöz</div>
-              <button class="card-btn" id="openDailyPuzzleBtn" type="button">Günlük Bulmacayı Çöz</button>
+              <div class="card-title">🧩 Günlük Bulmaca</div>
+              <div class="card-sub">Tek hamlede şah mat bul</div>
+              <button class="card-btn" id="openDailyPuzzleBtn" type="button">Bulmacayı Çöz</button>
             </div>
           </div>
 
           <div class="feature-card">
             <div class="mini-board-preview" id="previewLesson"></div>
             <div class="card-body">
-              <div class="card-title" id="lessonCardTitle">🎓 Başlangıç Dersi #1</div>
-              <div class="card-sub" id="lessonCardSub">Günde en fazla 4 ders • Hoca öğretir</div>
-              <button class="card-btn" id="openLessonBtn" type="button">Sonraki Ders</button>
+              <div class="card-title">🎓 Başlangıç Dersi</div>
+              <div class="card-sub">Merkez kontrolü ve gelişim</div>
+              <button class="card-btn" id="openLessonBtn" type="button">Derse Başla</button>
             </div>
           </div>
 
@@ -848,34 +784,20 @@
         <aside class="game-sidebar">
           <button class="back-home-btn" id="backHomeBtn" type="button">← Ana Sayfaya Dön</button>
 
-          <div class="online-box hidden" id="onlinePanel">
-            <div class="section-title">Çevrimiçi Oda (<span id="onlineConnBadge">Sunucu bekleniyor</span>)</div>
-            <div class="online-row">
-              <button class="action-btn success" id="createRoomBtn" type="button">Oda Kur</button>
-              <input type="text" id="roomCodeInput" maxlength="6" placeholder="KOD" />
-              <button class="action-btn" id="joinRoomBtn" type="button">Katıl</button>
-            </div>
-            <div id="onlineRoomInfo" style="font-size:0.88rem; color:#ffd166;">Oda oluştur veya koda katıl.</div>
-          </div>
-
           <div id="difficultySection">
             <div class="section-title">Zorluk Seviyesi</div>
             <div class="diff-row">
-              <button class="diff-btn" data-diff="easy">Kolay (800)</button>
-              <button class="diff-btn active" data-diff="medium">Orta (1200)</button>
-              <button class="diff-btn" data-diff="hard">Zor (1600)</button>
+              <button class="diff-btn" data-diff="easy" type="button">Kolay (800)</button>
+              <button class="diff-btn active" data-diff="medium" type="button">Orta (1200)</button>
+              <button class="diff-btn" data-diff="hard" type="button">Zor (1600)</button>
             </div>
           </div>
 
           <div class="status-box" id="statusBox">Sıra: <strong>Beyaz</strong> • Hamleni yap!</div>
 
           <div class="coach-box hidden" id="coachBox">
-            <div id="coachText">Eğitmen hazır! Hamlelerini değerlendirip sana yardımcı olacağım.</div>
-            <div class="coach-actions">
-              <button id="retryMoveBtn" type="button">Hamleyi Baştan Yap</button>
-              <button id="hintBtn" type="button">İpucu Ver</button>
-              <button id="voiceToggleBtn" class="secondary" type="button">🗣️ Hoca Sesi: Açık</button>
-            </div>
+            <div id="coachText">Eğitmen hazır! İpucu almak için butona basabilirsin.</div>
+            <button id="hintBtn" type="button">İpucu Ver</button>
           </div>
 
           <div class="actions-row">
@@ -896,33 +818,20 @@
         <div class="board-column">
           <div class="board" id="challengeBoard"></div>
         </div>
-
         <aside class="challenge-panel">
           <button class="back-home-btn" id="challengeBackBtn" type="button">← Ana Sayfaya Dön</button>
           <h2 id="challengeTitle" style="font-size:1.2rem;">Başlık</h2>
-          <div class="coach-box" id="challengeCoachBox">
-            <div id="challengeCoachSpeech">Eğitmen konuşmaya hazırlanıyor...</div>
-          </div>
+          <div class="coach-box" id="challengeCoachSpeech">Eğitmen hazır.</div>
           <p id="challengeDesc" style="line-height:1.5; color:#e6e2dc; font-size:0.95rem;"></p>
           <div class="status-box" id="challengeStatus">Tahtadaki taşı tıklayıp hedef kareye oynayarak çöz!</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px;">
             <button class="action-btn" style="flex:1;" id="challengeResetBtn" type="button">Baştan Dene</button>
             <button class="action-btn primary" style="flex:1;" id="challengeTipBtn" type="button">İpucu</button>
           </div>
-          <button class="action-btn success hidden" id="nextLessonBtn" type="button">Sonraki Ders →</button>
         </aside>
       </div>
     </section>
   </main>
-
-  <div class="modal-overlay hidden" id="nameModal">
-    <div class="modal">
-      <h2>satrançoyna.com'a Hoş Geldin!</h2>
-      <p style="color:var(--muted); font-size:0.92rem;">Oyunda görünecek kullanıcı adını yaz:</p>
-      <input type="text" id="usernameInput" maxlength="20" placeholder="Örn: SatrançUstası" />
-      <button class="start-btn" id="saveNameBtn" type="button">Kaydet ve Başla</button>
-    </div>
-  </div>
 
   <div class="modal-overlay hidden" id="flagModal">
     <div class="modal">
@@ -937,483 +846,195 @@
       w: { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" },
       b: { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }
     };
-    const PIECE_NAMES = { p: "piyon", n: "at", b: "fil", r: "kale", q: "vezir", k: "şah" };
-    const CAPTURE_POINTS = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-    const ENGINE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+    const PIECE_VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
     const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
-
     const COUNTRIES = [
-      { flag: "🇹🇷", name: "Türkiye" },
-      { flag: "🇦🇿", name: "Azerbaycan" },
-      { flag: "🇺🇸", name: "ABD" },
-      { flag: "🇩🇪", name: "Almanya" },
-      { flag: "🇬🇧", name: "İngiltere" },
-      { flag: "🇫🇷", name: "Fransa" },
-      { flag: "🇪🇸", name: "İspanya" },
-      { flag: "🇮🇹", name: "İtalya" },
-      { flag: "🇯🇵", name: "Japonya" },
-      { flag: "🇧🇷", name: "Brezilya" },
-      { flag: "🇰🇷", name: "G. Kore" },
-      { flag: "🇳🇱", name: "Hollanda" }
+      { flag: "🇹🇷", name: "Türkiye" }, { flag: "🇦🇿", name: "Azerbaycan" },
+      { flag: "🇺🇸", name: "ABD" }, { flag: "🇩🇪", name: "Almanya" },
+      { flag: "🇬🇧", name: "İngiltere" }, { flag: "🇫🇷", name: "Fransa" },
+      { flag: "🇪🇸", name: "İspanya" }, { flag: "🇮🇹", name: "İtalya" },
+      { flag: "🇯🇵", name: "Japonya" }, { flag: "🇧🇷", name: "Brezilya" },
+      { flag: "🇰🇷", name: "G. Kore" }, { flag: "🇳🇱", name: "Hollanda" }
     ];
 
-    function emptyGrid() {
-      return Array.from({ length: 8 }, () => Array(8).fill(null));
+    const ACCOUNTS_KEY = "satrancoyna_accounts_v1";
+    const CURRENT_USER_KEY = "satrancoyna_current_user_v1";
+
+    function normalizeName(name) {
+      return name.trim().replace(/\s+/g, " ").toLowerCase();
     }
 
-    function buildPuzzleChallenge(puzzleNumber) {
-      const cycle = Math.floor((puzzleNumber - 1) / 100);
-      const idx = (puzzleNumber - 1) % 100;
-      const col = idx % 8;
-
-      if (cycle === 0) {
-        const g = emptyGrid();
-        g[0][col] = { color: "b", type: "k" };
-        if (col > 0) g[1][col - 1] = { color: "b", type: "p" };
-        if (col < 7) g[1][col + 1] = { color: "b", type: "p" };
-        g[2][col] = { color: "w", type: "r" };
-        g[3][col] = { color: "w", type: "k" };
-
-        return {
-          number: puzzleNumber,
-          title: `Günlük Bulmaca #${puzzleNumber}`,
-          coachIntro: `Bu tahtada şah mat kur! Kaleni ${FILES[col]}8 karesine sürerek rakip şahı sıkıştır.`,
-          desc: `Siyah şah ${FILES[col]}8 karesinde. Kaleni ${FILES[col]}8 karesine oynayarak mat yap.`,
-          board: g,
-          targetFrom: { r: 2, c: col },
-          targetTo: { r: 0, c: col },
-          tip: `Hoca diyor ki: ${FILES[col]}6 karesindeki kaleyi ${FILES[col]}8 karesine sür.`,
-          doneMsg: `Harika! Şah mat pozisyonunu kurdun. Günlük Bulmaca #${puzzleNumber} tamamlandı.`
-        };
-      } else {
-        const g = emptyGrid();
-        g[0][col] = { color: "b", type: "k" };
-        g[1][col] = { color: "b", type: "p" };
-        const qCol = (col + 1) % 8;
-        g[1][qCol] = { color: "w", type: "q" };
-        g[3][col] = { color: "w", type: "r" };
-
-        return {
-          number: puzzleNumber,
-          title: `Günlük Bulmaca #${puzzleNumber} (Yeni 100'lük Set)`,
-          coachIntro: `Bu tahtada şah mat yap! Vezirini ${FILES[qCol]}7'den ${FILES[col]}7 karesine oynayarak baskıyı kur.`,
-          desc: `Yeni 100'lük bulmaca seti! ${FILES[qCol]}7 karesindeki vezirini ${FILES[col]}7 karesine oynayarak mat yap.`,
-          board: g,
-          targetFrom: { r: 1, c: qCol },
-          targetTo: { r: 1, c: col },
-          tip: `Hoca diyor ki: Veziri ${FILES[qCol]}7'den ${FILES[col]}7 karesine götür.`,
-          doneMsg: `Süper! Yeni 100'lük setteki Bulmaca #${puzzleNumber} çözüldü.`
-        };
+    function loadAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}");
+      } catch {
+        return {};
       }
     }
 
-    function buildLessonChallenge(lessonNum) {
-      if (lessonNum === 1) {
-        const g = emptyGrid();
-        g[6][4] = { color: "w", type: "p" };
-        g[1][4] = { color: "b", type: "p" };
-        g[7][4] = { color: "w", type: "k" };
-        g[0][4] = { color: "b", type: "k" };
-        return {
-          number: 1,
-          title: "Başlangıç Dersi #1 — Merkezi Kontrol",
-          coachIntro: "Satrançta rakip şahı yemek yerine önce merkezi kontrol ederiz. e2'deki piyonu e4 karesine sür!",
-          desc: "e2 piyonunu e4 karesine oynayarak tahtanın merkezini tut.",
-          board: g,
-          targetFrom: { r: 6, c: 4 },
-          targetTo: { r: 4, c: 4 },
-          tip: "e2 piyonuna tıkla ve e4 karesine sür.",
-          doneMsg: "Doğru! Merkezi kontrol etmek açılışın temelidir. 'Sonraki Ders' ile devam edebilirsin."
-        };
-      } else if (lessonNum === 2) {
-        const g = emptyGrid();
-        g[7][6] = { color: "w", type: "n" };
-        g[7][4] = { color: "w", type: "k" };
-        g[0][4] = { color: "b", type: "k" };
-        return {
-          number: 2,
-          title: "Başlangıç Dersi #2 — Atı Geliştirme",
-          coachIntro: "Taşlarımızı oyuna sokmak çok önemlidir. g1 karesindeki beyaz atı f3 karesine sıçrat!",
-          desc: "g1 atını f3 karesine oynayarak merkeze doğru geliştir.",
-          board: g,
-          targetFrom: { r: 7, c: 6 },
-          targetTo: { r: 5, c: 5 },
-          tip: "g1'deki ata tıkla ve f3 karesine oynat.",
-          doneMsg: "Doğru! At f3 karesinden merkezi destekliyor. 'Sonraki Ders' butonuna basabilirsin."
-        };
-      } else if (lessonNum === 3) {
-        const g = emptyGrid();
-        g[3][4] = { color: "w", type: "q" };
-        g[1][5] = { color: "b", type: "p" };
-        g[0][6] = { color: "b", type: "k" };
-        return {
-          number: 3,
-          title: "Başlangıç Dersi #3 — Vezirle Baskı",
-          coachIntro: "Vezirini e5'ten f6 karesine getirerek rakip şahın çevresine baskı kur!",
-          desc: "e5 vezirini f6 karesine oynayarak rakip şaha baskı yap.",
-          board: g,
-          targetFrom: { r: 3, c: 4 },
-          targetTo: { r: 2, c: 5 },
-          tip: "e5'teki vezire tıkla ve f6 karesine oynat.",
-          doneMsg: "Doğru! f6 karesinden güçlü bir baskı kurdun. 'Sonraki Ders' ile ilerleyebilirsin."
-        };
-      } else {
-        const g = emptyGrid();
-        g[2][5] = { color: "w", type: "r" };
-        g[0][6] = { color: "b", type: "k" };
-        return {
-          number: 4,
-          title: "Başlangıç Dersi #4 — Kale ile Mat Ağı",
-          coachIntro: "Şahı yemek yerine mat etmeyi öğrenelim! f6'daki kaleyi f8 karesine sürerek mat pozisyonu oluştur.",
-          desc: "f6 kalesini f8 karesine oynayarak şah mat yap.",
-          board: g,
-          targetFrom: { r: 2, c: 5 },
-          targetTo: { r: 0, c: 5 },
-          tip: "f6'daki kaleye tıkla ve f8 karesine oynat.",
-          doneMsg: "Doğru! Harika bir mat kurdun. 'Sonraki Ders' ile devam edebilirsin."
-        };
-      }
+    function saveAccounts(accounts) {
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
     }
 
-    function getTodayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    function getCurrentPuzzleNumber() {
-      const firstDayKey = localStorage.getItem("satrancoyna_puzzle_start_day") || getTodayKey();
-      localStorage.setItem("satrancoyna_puzzle_start_day", firstDayKey);
-      const parseDay = (k) => {
-        const [y, m, day] = k.split("-").map(Number);
-        return Math.floor(Date.UTC(y, m - 1, day) / 86400000);
+    function createDefaultProfile(displayName) {
+      return {
+        name: displayName,
+        flag: "🇹🇷",
+        elo: 1200,
+        streak: 1,
+        matScore: 0,
+        history: []
       };
-      return Math.max(0, parseDay(getTodayKey()) - parseDay(firstDayKey)) + 1;
     }
 
-    function getTodayLessonsDoneCount() {
-      const savedDay = localStorage.getItem("satrancoyna_lessons_day") || "";
-      if (savedDay !== getTodayKey()) {
-        localStorage.setItem("satrancoyna_lessons_day", getTodayKey());
-        localStorage.setItem("satrancoyna_lessons_today_count", "0");
-        return 0;
-      }
-      return Number(localStorage.getItem("satrancoyna_lessons_today_count") || "0");
-    }
-
-    function incrementTodayLessonsDone() {
-      const current = getTodayLessonsDoneCount();
-      const next = Math.min(4, current + 1);
-      localStorage.setItem("satrancoyna_lessons_day", getTodayKey());
-      localStorage.setItem("satrancoyna_lessons_today_count", String(next));
-      return next;
-    }
-
-    let username = localStorage.getItem("satrancoyna_name") || "";
-    let userFlag = localStorage.getItem("satrancoyna_flag") || "🇹🇷";
-    let elo = Number(localStorage.getItem("satrancoyna_elo")) || 1200;
-    let streak = Number(localStorage.getItem("satrancoyna_streak")) || 1;
-    let lastActiveDay = localStorage.getItem("satrancoyna_last_active_day") || getTodayKey();
-    let lastSolvedPuzzleNumber = Number(localStorage.getItem("satrancoyna_solved_puzzle_num") || "0");
-    let completedLessons = JSON.parse(localStorage.getItem("satrancoyna_lessons") || "[]");
-    let gameHistoryList = JSON.parse(localStorage.getItem("satrancoyna_history") || "[]");
-
-    let selectedMinutes = 10;
-    let mode = "bot"; // "bot" | "coach" | "friend" | "online"
-    let difficulty = "medium";
+    let authMode = "register";
+    let currentUserKey = localStorage.getItem(CURRENT_USER_KEY) || "";
+    let activeProfile = null;
     let soundEnabled = true;
-    let voiceEnabled = true;
 
-    // Online state
-    let ws = null;
-    let onlineColor = "w";
-    let onlineRoomCode = null;
-    let onlineReady = false;
+    const authGate = document.getElementById("authGate");
+    const appContainer = document.getElementById("appContainer");
+    const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const authUsernameInput = document.getElementById("authUsernameInput");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const authErrorMsg = document.getElementById("authErrorMsg");
+    const logoutBtn = document.getElementById("logoutBtn");
 
-    let board = [];
-    let turn = "w";
-    let selected = null;
-    let legalMovesForSelected = [];
-    let lastMove = null;
-    let hintMove = null;
-    let capturedWhite = [];
-    let capturedBlack = [];
-    let materialScore = 0;
-    let moveHistory = [];
-    let snapshotStack = [];
-    let gameOver = false;
-    let eloAwarded = false;
-    let botThinking = false;
-    let audioCtx = null;
-
-    let whiteSeconds = 600;
-    let blackSeconds = 600;
-    let timerInterval = null;
-
-    let activeChallenge = null;
-    let activeChallengeType = null;
-    let cBoard = [];
-    let cSelected = null;
-    let cSolved = false;
-    let cLessonCounted = false;
-
-    const homeView = document.getElementById("homeView");
-    const gameView = document.getElementById("gameView");
-    const challengeView = document.getElementById("challengeView");
-    const usernameBtn = document.getElementById("usernameBtn");
-    const flagBtn = document.getElementById("flagBtn");
-    const flagIcon = document.getElementById("flagIcon");
-    const eloValueEl = document.getElementById("eloValue");
-    const matScoreValueEl = document.getElementById("matScoreValue");
-    const streakValueEl = document.getElementById("streakValue");
-    const soundToggleBtn = document.getElementById("soundToggleBtn");
-    const voiceToggleBtn = document.getElementById("voiceToggleBtn");
-    const boardEl = document.getElementById("board");
-    const challengeBoardEl = document.getElementById("challengeBoard");
-    const statusBox = document.getElementById("statusBox");
-    const difficultySection = document.getElementById("difficultySection");
-    const onlinePanel = document.getElementById("onlinePanel");
-    const onlineConnBadge = document.getElementById("onlineConnBadge");
-    const onlineRoomInfo = document.getElementById("onlineRoomInfo");
-    const roomCodeInput = document.getElementById("roomCodeInput");
-    const coachBox = document.getElementById("coachBox");
-    const coachText = document.getElementById("coachText");
-    const movesListEl = document.getElementById("movesList");
-    const topPlayerLabel = document.getElementById("topPlayerLabel");
-    const bottomPlayerLabel = document.getElementById("bottomPlayerLabel");
-    const capturedByWhiteEl = document.getElementById("capturedByWhite");
-    const capturedByBlackEl = document.getElementById("capturedByBlack");
-    const whiteClockEl = document.getElementById("whiteClock");
-    const blackClockEl = document.getElementById("blackClock");
-    const historyTableBody = document.getElementById("historyTableBody");
-    const nextLessonBtn = document.getElementById("nextLessonBtn");
-
-    function getNextLessonNumber() {
-      for (let i = 1; i <= 4; i++) {
-        if (!completedLessons.includes(i)) return i;
-      }
-      return 1;
+    function persistCurrentProfile() {
+      if (!currentUserKey || !activeProfile) return;
+      const accounts = loadAccounts();
+      accounts[currentUserKey] = activeProfile;
+      saveAccounts(accounts);
     }
 
-    function recordActivityForStreak() {
-      const today = getTodayKey();
-      if (lastActiveDay !== today) {
-        streak += 1;
-        lastActiveDay = today;
-        localStorage.setItem("satrancoyna_streak", String(streak));
-        localStorage.setItem("satrancoyna_last_active_day", lastActiveDay);
-      }
-      updateProfileUI();
-    }
-
-    function updateProfileUI() {
-      usernameBtn.textContent = username || "İsim Belirle";
-      flagIcon.textContent = userFlag;
-      eloValueEl.textContent = String(elo);
-      streakValueEl.textContent = String(streak);
-      matScoreValueEl.textContent = `${materialScore > 0 ? "+" : ""}${materialScore}`;
-
-      const pNum = getCurrentPuzzleNumber();
-      const solvedThisPuzzle = lastSolvedPuzzleNumber >= pNum;
-      document.getElementById("dailyPuzzleTitle").textContent = `🧩 Günlük Bulmaca #${pNum}`;
-      document.getElementById("dailyPuzzleSub").textContent = solvedThisPuzzle
-        ? `Bulmaca #${pNum} tamamlandı • Yarın #${pNum + 1}`
-        : `Eğitmen konuşur • Tahtada çöz`;
-
-      const todayCount = getTodayLessonsDoneCount();
-      const nextLessonNum = getNextLessonNumber();
-      document.getElementById("lessonCardTitle").textContent = `🎓 Başlangıç Dersi #${nextLessonNum}`;
-      document.getElementById("lessonCardSub").textContent =
-        `Bugün: ${todayCount}/4 ders yapıldı • Günde en fazla 4 ders`;
-    }
-
-    function renderMiniBoards() {
-      const fillMini = (id, sample) => {
-        const el = document.getElementById(id);
-        el.innerHTML = "";
-        for (let r = 0; r < 8; r++) {
-          for (let c = 0; c < 8; c++) {
-            const sq = document.createElement("div");
-            const light = (r + c) % 2 === 0;
-            sq.className = `mini-sq ${light ? "l" : "d"}`;
-            const key = `${r},${c}`;
-            if (sample[key]) {
-              sq.innerHTML = `<span class="${sample[key].c === "w" ? "piece-white" : "piece-black"}">${UNICODE[sample[key].c][sample[key].t]}</span>`;
-            }
-            el.appendChild(sq);
-          }
-        }
-      };
-
-      const pObj = buildPuzzleChallenge(getCurrentPuzzleNumber());
-      const pCol = pObj.targetFrom.c;
-      fillMini("previewDailyPuzzle", {
-        [`0,${pCol}`]: { c: "b", t: "k" },
-        [`2,${pCol}`]: { c: "w", t: "r" }
-      });
-
-      const fullStart = {};
-      ["r", "n", "b", "q", "k", "b", "n", "r"].forEach((t, c) => {
-        fullStart[`0,${c}`] = { c: "b", t };
-        fullStart[`1,${c}`] = { c: "b", t: "p" };
-        fullStart[`6,${c}`] = { c: "w", t: "p" };
-        fullStart[`7,${c}`] = { c: "w", t };
-      });
-      fillMini("previewLesson", fullStart);
-      fillMini("previewBot", fullStart);
-    }
-
-    function renderHistoryTable() {
-      if (!gameHistoryList.length) {
-        historyTableBody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Henüz oynanmış bir oyun yok. İlk maçını başlat!</td></tr>`;
+    function renderProfileHeader() {
+      if (!activeProfile) {
+        document.getElementById("usernameDisplay").textContent = "Misafir";
+        document.getElementById("flagIcon").textContent = "🇹🇷";
+        document.getElementById("streakValue").textContent = "1";
+        document.getElementById("matScoreValue").textContent = "0";
+        document.getElementById("eloValue").textContent = "1200";
+        document.getElementById("historyTableBody").innerHTML = "";
+        logoutBtn.classList.add("hidden");
         return;
       }
-      historyTableBody.innerHTML = gameHistoryList.slice(0, 8).map(item => {
-        const cls = item.outcome.includes("Kazandın") ? "res-win" : item.outcome.includes("Kaybettin") ? "res-loss" : "res-draw";
-        return `
-          <tr>
-            <td>${item.players}</td>
-            <td>${item.info}</td>
-            <td class="${cls}">${item.outcome}</td>
-            <td>${item.moves}</td>
-            <td>${item.date}</td>
-          </tr>
-        `;
-      }).join("");
+
+      document.getElementById("usernameDisplay").textContent = activeProfile.name;
+      document.getElementById("flagIcon").textContent = activeProfile.flag || "🇹🇷";
+      document.getElementById("streakValue").textContent = String(activeProfile.streak ?? 1);
+      document.getElementById("matScoreValue").textContent = String(activeProfile.matScore ?? 0);
+      document.getElementById("eloValue").textContent = String(activeProfile.elo ?? 1200);
+      logoutBtn.classList.remove("hidden");
+
+      const tbody = document.getElementById("historyTableBody");
+      if (!activeProfile.history || activeProfile.history.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">Henüz kayıtlı oyun yok.</td></tr>';
+      } else {
+        tbody.innerHTML = activeProfile.history
+          .map((item) => `<tr><td>${item.players}</td><td>${item.mode}</td><td>${item.result}</td><td>${item.moves}</td><td>${item.date}</td></tr>`)
+          .join("");
+      }
     }
 
-    function addHistoryEntry(outcomeText) {
-      const oppName = mode === "friend" ? "2. Oyuncu"
-        : mode === "online" ? `Çevrimiçi (${onlineRoomCode || "Oda"})`
-        : mode === "coach" ? `Eğitmen (${difficulty})`
-        : `Bot (${difficulty})`;
-      const entry = {
-        players: `${userFlag} ${username || "Sen"} vs ${oppName}`,
-        info: `${selectedMinutes} dk`,
-        outcome: outcomeText,
-        moves: moveHistory.length,
-        date: new Date().toLocaleDateString("tr-TR")
-      };
-      gameHistoryList.unshift(entry);
-      localStorage.setItem("satrancoyna_history", JSON.stringify(gameHistoryList.slice(0, 20)));
-      renderHistoryTable();
+    function syncAuthVisibility() {
+      const accounts = loadAccounts();
+      if (currentUserKey && accounts[currentUserKey]) {
+        activeProfile = accounts[currentUserKey];
+        authGate.classList.add("hidden");
+        appContainer.classList.remove("hidden");
+        renderProfileHeader();
+      } else {
+        currentUserKey = "";
+        activeProfile = null;
+        localStorage.removeItem(CURRENT_USER_KEY);
+        authGate.classList.remove("hidden");
+        appContainer.classList.add("hidden");
+        renderProfileHeader();
+      }
     }
 
-    function formatClock(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    function setAuthMode(mode) {
+      authMode = mode;
+      authErrorMsg.textContent = "";
+      if (mode === "register") {
+        tabRegisterBtn.classList.add("active");
+        tabLoginBtn.classList.remove("active");
+        authSubmitBtn.textContent = "Kayıt Ol";
+      } else {
+        tabLoginBtn.classList.add("active");
+        tabRegisterBtn.classList.remove("active");
+        authSubmitBtn.textContent = "Giriş Yap";
+      }
     }
 
-    function updateClocksUI() {
-      whiteClockEl.textContent = formatClock(whiteSeconds);
-      blackClockEl.textContent = formatClock(blackSeconds);
-      whiteClockEl.classList.toggle("active-clock", turn === "w" && !gameOver);
-      blackClockEl.classList.toggle("active-clock", turn === "b" && !gameOver);
-    }
+    tabRegisterBtn.addEventListener("click", () => setAuthMode("register"));
+    tabLoginBtn.addEventListener("click", () => setAuthMode("login"));
 
-    function startTimer() {
-      stopTimer();
-      timerInterval = setInterval(() => {
-        if (gameOver) return;
-        if (turn === "w") {
-          whiteSeconds = Math.max(0, whiteSeconds - 1);
-          if (whiteSeconds === 0) {
-            gameOver = true;
-            statusBox.innerHTML = "<strong>Süre Bitti!</strong> Kazanan: <strong>Siyah</strong>.";
-            playSound("checkmate");
-            updateElo("loss");
-            addHistoryEntry("Kaybettin");
-            stopTimer();
-          }
-        } else {
-          blackSeconds = Math.max(0, blackSeconds - 1);
-          if (blackSeconds === 0) {
-            gameOver = true;
-            statusBox.innerHTML = "<strong>Süre Bitti!</strong> Kazanan: <strong>Beyaz</strong>.";
-            playSound("checkmate");
-            updateElo("win");
-            addHistoryEntry("Kazandın");
-            stopTimer();
-          }
+    authSubmitBtn.addEventListener("click", () => {
+      const raw = authUsernameInput.value.trim().replace(/\s+/g, " ");
+      if (!raw) {
+        authErrorMsg.textContent = "Lütfen bir kullanıcı adı yaz.";
+        return;
+      }
+      const key = normalizeName(raw);
+      const accounts = loadAccounts();
+      if (authMode === "register") {
+        if (accounts[key]) {
+          authErrorMsg.textContent = "Bu ad daha önce alınmış. Başka bir ad seç.";
+          return;
         }
-        updateClocksUI();
-      }, 1000);
-    }
-
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
+        accounts[key] = createDefaultProfile(raw);
+        saveAccounts(accounts);
+      } else {
+        if (!accounts[key]) {
+          authErrorMsg.textContent = "Bu isimle kayıtlı bir hesap bulunamadı.";
+          return;
+        }
       }
-    }
+      currentUserKey = key;
+      localStorage.setItem(CURRENT_USER_KEY, key);
+      authUsernameInput.value = "";
+      authErrorMsg.textContent = "";
+      syncAuthVisibility();
+    });
 
-    function ensureAudio() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) audioCtx = new AudioContextClass();
-      }
-      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-    }
+    logoutBtn.addEventListener("click", () => {
+      persistCurrentProfile();
+      currentUserKey = "";
+      activeProfile = null;
+      localStorage.removeItem(CURRENT_USER_KEY);
+      authUsernameInput.value = "";
+      authErrorMsg.textContent = "";
+      syncAuthVisibility();
+    });
 
-    function playTone(freq, duration, type = "sine", volume = 0.2, startDelay = 0) {
-      if (!soundEnabled) return;
-      ensureAudio();
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      const now = audioCtx.currentTime + startDelay;
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + duration + 0.02);
-    }
+    const flagModal = document.getElementById("flagModal");
+    const flagGrid = document.getElementById("flagGrid");
+    document.getElementById("flagBtn").addEventListener("click", () => {
+      flagGrid.innerHTML = COUNTRIES.map(
+        (c) => `<button class="flag-option" type="button" data-flag="${c.flag}"><span style="font-size:1.35rem;">${c.flag}</span><span>${c.name}</span></button>`
+      ).join("");
+      flagModal.classList.remove("hidden");
+    });
 
-    function playSound(kind) {
-      if (!soundEnabled) return;
-      if (kind === "move") {
-        playTone(300, 0.075, "triangle", 0.18);
-        playTone(180, 0.05, "sine", 0.1, 0.02);
-      } else if (kind === "capture") {
-        playTone(190, 0.09, "square", 0.18);
-        playTone(110, 0.12, "sawtooth", 0.15, 0.02);
-      } else if (kind === "check") {
-        playTone(580, 0.12, "triangle", 0.2);
-        playTone(760, 0.16, "triangle", 0.2, 0.11);
-      } else if (kind === "checkmate") {
-        playTone(523.25, 0.15, "triangle", 0.22, 0);
-        playTone(659.25, 0.15, "triangle", 0.22, 0.14);
-        playTone(783.99, 0.28, "triangle", 0.24, 0.28);
-      } else if (kind === "draw") {
-        playTone(392, 0.18, "sine", 0.16, 0);
-        playTone(349.23, 0.22, "sine", 0.16, 0.18);
-      }
-    }
+    flagGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".flag-option");
+      if (!btn || !activeProfile) return;
+      activeProfile.flag = btn.dataset.flag;
+      persistCurrentProfile();
+      renderProfileHeader();
+      flagModal.classList.add("hidden");
+    });
 
-    function speakCoach(text) {
-      if (!voiceEnabled || !("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        const voices = window.speechSynthesis.getVoices();
-        const trVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("tr"));
-        if (trVoice) utter.voice = trVoice;
-        utter.lang = "tr-TR";
-        utter.volume = 1.0;
-        utter.rate = 0.98;
-        utter.pitch = 1.04;
-        window.speechSynthesis.speak(utter);
-      } catch (_) {}
-    }
+    document.getElementById("closeFlagModalBtn").addEventListener("click", () => {
+      flagModal.classList.add("hidden");
+    });
 
-    function setCoachMessage(text, shouldSpeak = true) {
-      coachText.textContent = text;
-      if (shouldSpeak && mode === "coach") speakCoach(text);
-    }
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "🔊 Ses: Açık" : "🔇 Ses: Kapalı";
+    });
 
     function createInitialBoard() {
       const back = ["r", "n", "b", "q", "k", "b", "n", "r"];
@@ -1428,989 +1049,586 @@
     }
 
     function cloneBoard(b) {
-      return b.map(row => row.map(cell => (cell ? { ...cell } : null)));
+      return b.map((row) => row.map((cell) => (cell ? { ...cell } : null)));
     }
 
-    function saveSnapshot() {
-      snapshotStack.push({
-        board: cloneBoard(board),
-        turn,
-        lastMove: lastMove ? { ...lastMove } : null,
-        capturedWhite: [...capturedWhite],
-        capturedBlack: [...capturedBlack],
-        materialScore,
-        moveHistory: [...moveHistory],
-        gameOver,
-        eloAwarded
-      });
-    }
-
-    function inBounds(r, c) {
+    function inside(r, c) {
       return r >= 0 && r < 8 && c >= 0 && c < 8;
     }
 
-    function findKing(b, color) {
-      for (let r = 0; r < 8; r++) {
-        for (let c = 0; c < 8; c++) {
-          if (b[r][c]?.color === color && b[r][c]?.type === "k") return { r, c };
-        }
-      }
-      return null;
-    }
-
-    function isSquareAttacked(b, targetR, targetC, byColor) {
-      const pawnDir = byColor === "w" ? -1 : 1;
-      for (const dc of [-1, 1]) {
-        const pr = targetR - pawnDir, pc = targetC + dc;
-        if (inBounds(pr, pc) && b[pr][pc]?.color === byColor && b[pr][pc]?.type === "p") return true;
-      }
-      for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
-        const nr = targetR + dr, nc = targetC + dc;
-        if (inBounds(nr, nc) && b[nr][nc]?.color === byColor && b[nr][nc]?.type === "n") return true;
-      }
-      for (let dr = -1; dr <= 1; dr++) {
-        for (let dc = -1; dc <= 1; dc++) {
-          if (!dr && !dc) continue;
-          const kr = targetR + dr, kc = targetC + dc;
-          if (inBounds(kr, kc) && b[kr][kc]?.color === byColor && b[kr][kc]?.type === "k") return true;
-        }
-      }
-      for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
-        let nr = targetR + dr, nc = targetC + dc;
-        while (inBounds(nr, nc)) {
-          const p = b[nr][nc];
-          if (p) { if (p.color === byColor && (p.type === "r" || p.type === "q")) return true; break; }
-          nr += dr; nc += dc;
-        }
-      }
-      for (const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]) {
-        let nr = targetR + dr, nc = targetC + dc;
-        while (inBounds(nr, nc)) {
-          const p = b[nr][nc];
-          if (p) { if (p.color === byColor && (p.type === "b" || p.type === "q")) return true; break; }
-          nr += dr; nc += dc;
-        }
-      }
-      return false;
-    }
-
-    function isInCheck(b, color) {
-      const k = findKing(b, color);
-      return k ? isSquareAttacked(b, k.r, k.c, color === "w" ? "b" : "w") : false;
-    }
-
-    function countPieces(b) {
-      let n = 0;
-      for (let r = 0; r < 8; r++) {
-        for (let c = 0; c < 8; c++) {
-          if (b[r][c]) n++;
-        }
-      }
-      return n;
-    }
-
-    function isEndgameNearCheckmate(b, attackerColor) {
-      const total = countPieces(b);
-      if (total > 12) return false;
-      const opp = attackerColor === "w" ? "b" : "w";
-      const k = findKing(b, opp);
-      if (!k) return false;
-      let blockedOrAttacked = 0;
-      let adj = 0;
-      for (let dr = -1; dr <= 1; dr++) {
-        for (let dc = -1; dc <= 1; dc++) {
-          if (!dr && !dc) continue;
-          const nr = k.r + dr, nc = k.c + dc;
-          if (!inBounds(nr, nc)) continue;
-          adj++;
-          const occ = b[nr][nc];
-          if ((occ && occ.color === opp) || isSquareAttacked(b, nr, nc, attackerColor)) {
-            blockedOrAttacked++;
-          }
-        }
-      }
-      return adj > 0 && blockedOrAttacked >= adj - 1;
-    }
-
-    function generatePseudoMoves(b, r, c) {
+    function getPseudoMoves(b, r, c) {
       const piece = b[r][c];
       if (!piece) return [];
       const moves = [];
-      const color = piece.color;
-      const enemy = color === "w" ? "b" : "w";
+      const { color, type } = piece;
+      const opp = color === "w" ? "b" : "w";
 
-      if (piece.type === "p") {
+      const slide = (dirs) => {
+        for (const [dr, dc] of dirs) {
+          let nr = r + dr;
+          let nc = c + dc;
+          while (inside(nr, nc)) {
+            if (!b[nr][nc]) {
+              moves.push({ r: nr, c: nc });
+            } else {
+              if (b[nr][nc].color === opp) moves.push({ r: nr, c: nc });
+              break;
+            }
+            nr += dr;
+            nc += dc;
+          }
+        }
+      };
+
+      if (type === "p") {
         const dir = color === "w" ? -1 : 1;
         const startRow = color === "w" ? 6 : 1;
-        const promoRow = color === "w" ? 0 : 7;
-        if (inBounds(r + dir, c) && !b[r + dir][c]) {
-          moves.push({ from: { r, c }, to: { r: r + dir, c }, promote: r + dir === promoRow ? "q" : null });
+        if (inside(r + dir, c) && !b[r + dir][c]) {
+          moves.push({ r: r + dir, c });
           if (r === startRow && !b[r + 2 * dir][c]) {
-            moves.push({ from: { r, c }, to: { r: r + 2 * dir, c }, promote: null });
+            moves.push({ r: r + 2 * dir, c });
           }
         }
         for (const dc of [-1, 1]) {
-          const nr = r + dir, nc = c + dc;
-          if (inBounds(nr, nc) && b[nr][nc]?.color === enemy && b[nr][nc]?.type !== "k") {
-            moves.push({ from: { r, c }, to: { r: nr, c: nc }, promote: nr === promoRow ? "q" : null });
+          if (inside(r + dir, c + dc) && b[r + dir][c + dc] && b[r + dir][c + dc].color === opp) {
+            moves.push({ r: r + dir, c: c + dc });
           }
         }
-      } else if (piece.type === "n") {
-        for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
-          const nr = r + dr, nc = c + dc;
-          if (inBounds(nr, nc) && b[nr][nc]?.color !== color && b[nr][nc]?.type !== "k") {
-            moves.push({ from: { r, c }, to: { r: nr, c: nc }, promote: null });
+      } else if (type === "n") {
+        for (const [dr, dc] of [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]]) {
+          const nr = r + dr;
+          const nc = c + dc;
+          if (inside(nr, nc) && (!b[nr][nc] || b[nr][nc].color === opp)) {
+            moves.push({ r: nr, c: nc });
           }
         }
-      } else if (piece.type === "k") {
-        for (let dr = -1; dr <= 1; dr++) {
-          for (let dc = -1; dc <= 1; dc++) {
+      } else if (type === "b") {
+        slide([[-1, -1], [-1, 1], [1, -1], [1, 1]]);
+      } else if (type === "r") {
+        slide([[-1, 0], [1, 0], [0, -1], [0, 1]]);
+      } else if (type === "q") {
+        slide([[-1, -1], [-1, 1], [1, -1], [1, 1], [-1, 0], [1, 0], [0, -1], [0, 1]]);
+      } else if (type === "k") {
+        for (const dr of [-1, 0, 1]) {
+          for (const dc of [-1, 0, 1]) {
             if (!dr && !dc) continue;
-            const nr = r + dr, nc = c + dc;
-            if (inBounds(nr, nc) && b[nr][nc]?.color !== color && b[nr][nc]?.type !== "k") {
-              moves.push({ from: { r, c }, to: { r: nr, c: nc }, promote: null });
+            const nr = r + dr;
+            const nc = c + dc;
+            if (inside(nr, nc) && (!b[nr][nc] || b[nr][nc].color === opp)) {
+              moves.push({ r: nr, c: nc });
             }
-          }
-        }
-      } else {
-        const dirs = piece.type === "b" ? [[-1,-1],[-1,1],[1,-1],[1,1]]
-          : piece.type === "r" ? [[-1,0],[1,0],[0,-1],[0,1]]
-          : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
-        for (const [dr, dc] of dirs) {
-          let nr = r + dr, nc = c + dc;
-          while (inBounds(nr, nc)) {
-            if (!b[nr][nc]) moves.push({ from: { r, c }, to: { r: nr, c: nc }, promote: null });
-            else {
-              if (b[nr][nc].color === enemy && b[nr][nc].type !== "k") {
-                moves.push({ from: { r, c }, to: { r: nr, c: nc }, promote: null });
-              }
-              break;
-            }
-            nr += dr; nc += dc;
           }
         }
       }
       return moves;
     }
 
-    function applyMoveToBoard(b, move) {
-      const next = cloneBoard(b);
-      const moving = next[move.from.r][move.from.c];
-      next[move.to.r][move.to.c] = move.promote ? { color: moving.color, type: move.promote } : moving;
-      next[move.from.r][move.from.c] = null;
-      return next;
-    }
-
-    function getLegalMovesForSquare(b, r, c) {
-      const p = b[r][c];
-      if (!p) return [];
-      return generatePseudoMoves(b, r, c).filter(m => !isInCheck(applyMoveToBoard(b, m), p.color));
-    }
-
-    function getAllLegalMoves(b, color) {
-      const all = [];
+    function isKingInCheck(b, color) {
+      const opp = color === "w" ? "b" : "w";
+      let kr = -1;
+      let kc = -1;
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
-          if (b[r][c]?.color === color) all.push(...getLegalMovesForSquare(b, r, c));
+          if (b[r][c] && b[r][c].color === color && b[r][c].type === "k") {
+            kr = r;
+            kc = c;
+          }
         }
       }
-      return all;
-    }
-
-    function formatMoveNotation(b, move) {
-      const p = b[move.from.r][move.from.c];
-      const cap = b[move.to.r][move.to.c];
-      const fromSq = `${FILES[move.from.c]}${8 - move.from.r}`;
-      const toSq = `${FILES[move.to.c]}${8 - move.to.r}`;
-      return `${p.type === "p" ? "" : p.type.toUpperCase()}${fromSq}${cap ? "x" : "-"}${toSq}${move.promote ? "=V" : ""}`;
-    }
-
-    function evaluateBoard(b, forColor) {
-      let score = 0;
+      if (kr === -1) return false;
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
-          const p = b[r][c];
-          if (!p) continue;
-          let bonus = (3.5 - Math.abs(3.5 - r) + (3.5 - Math.abs(3.5 - c))) * 5;
-          if (p.type === "p") bonus += p.color === "w" ? (6 - r) * 8 : (r - 1) * 8;
-          if (p.type === "n" || p.type === "b") bonus += (r !== (p.color === "w" ? 7 : 0)) ? 18 : 0;
-          score += p.color === forColor ? (ENGINE_VALUES[p.type] + bonus) : -(ENGINE_VALUES[p.type] + bonus);
+          if (b[r][c] && b[r][c].color === opp) {
+            if (getPseudoMoves(b, r, c).some((m) => m.r === kr && m.c === kc)) {
+              return true;
+            }
+          }
         }
       }
-      return score;
+      return false;
     }
 
-    function orderMoves(b, moves) {
-      return [...moves].sort((m1, m2) => {
-        const v1 = (b[m1.to.r][m1.to.c] ? ENGINE_VALUES[b[m1.to.r][m1.to.c].type] : 0) + (m1.promote ? 900 : 0);
-        const v2 = (b[m2.to.r][m2.to.c] ? ENGINE_VALUES[b[m2.to.r][m2.to.c].type] : 0) + (m2.promote ? 900 : 0);
-        return v2 - v1;
+    function getLegalMoves(b, r, c) {
+      const piece = b[r][c];
+      if (!piece) return [];
+      return getPseudoMoves(b, r, c).filter((m) => {
+        const next = cloneBoard(b);
+        next[m.r][m.c] = { ...piece };
+        next[r][c] = null;
+        return !isKingInCheck(next, piece.color);
       });
     }
 
-    function minimax(b, depth, alpha, beta, maxColor, currColor) {
-      const legal = getAllLegalMoves(b, currColor);
-      if (!legal.length) return isInCheck(b, currColor) ? (currColor === maxColor ? -100000 - depth : 100000 + depth) : 0;
-      if (depth === 0) return evaluateBoard(b, maxColor);
-      const nextColor = currColor === "w" ? "b" : "w";
-      const ordered = orderMoves(b, legal);
+    let gameMode = "bot";
+    let difficulty = "medium";
+    let selectedMinutes = 10;
+    let board = createInitialBoard();
+    let turn = "w";
+    let selected = null;
+    let legalForSelected = [];
+    let lastMove = null;
+    let hintMove = null;
+    let moveHistory = [];
+    let undoStack = [];
+    let capturedW = [];
+    let capturedB = [];
+    let gameOver = false;
+    let whiteSec = 600;
+    let blackSec = 600;
+    let clockInterval = null;
 
-      if (currColor === maxColor) {
-        let best = -Infinity;
-        for (const m of ordered) {
-          best = Math.max(best, minimax(applyMoveToBoard(b, m), depth - 1, alpha, beta, maxColor, nextColor));
-          alpha = Math.max(alpha, best);
-          if (beta <= alpha) break;
+    function formatClock(sec) {
+      const s = Math.max(0, sec);
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function updateClocksUI() {
+      const wEl = document.getElementById("whiteClock");
+      const bEl = document.getElementById("blackClock");
+      wEl.textContent = formatClock(whiteSec);
+      bEl.textContent = formatClock(blackSec);
+      wEl.classList.toggle("active-clock", !gameOver && turn === "w");
+      bEl.classList.toggle("active-clock", !gameOver && turn === "b");
+    }
+
+    function startClockTimer() {
+      clearInterval(clockInterval);
+      clockInterval = setInterval(() => {
+        if (gameOver || document.getElementById("gameView").classList.contains("hidden")) return;
+        if (turn === "w") whiteSec--;
+        else blackSec--;
+        updateClocksUI();
+        if (whiteSec <= 0 || blackSec <= 0) {
+          gameOver = true;
+          clearInterval(clockInterval);
+          const winner = whiteSec <= 0 ? "Siyah" : "Beyaz";
+          document.getElementById("statusBox").innerHTML = `Süre bitti! Kazanan: <strong>${winner}</strong>.`;
+          recordGameResult(winner === "Beyaz" ? "Kazandı (Süre)" : "Kaybetti (Süre)");
         }
-        return best;
-      } else {
-        let best = Infinity;
-        for (const m of ordered) {
-          best = Math.min(best, minimax(applyMoveToBoard(b, m), depth - 1, alpha, beta, maxColor, nextColor));
-          beta = Math.min(beta, best);
-          if (beta <= alpha) break;
-        }
-        return best;
-      }
+      }, 1000);
     }
 
-    function chooseBotMove(b, color, level) {
-      const moves = getAllLegalMoves(b, color);
-      if (!moves.length) return null;
-      const opp = color === "w" ? "b" : "w";
-      const depth = level === "easy" ? 1 : level === "medium" ? 2 : 3;
-      const ordered = orderMoves(b, moves);
-      let bestMoves = [];
-      let bestScore = -Infinity;
-
-      for (const m of ordered) {
-        const after = applyMoveToBoard(b, m);
-        let s = minimax(after, depth - 1, -Infinity, Infinity, color, opp);
-        const moved = b[m.from.r][m.from.c];
-        const cap = b[m.to.r][m.to.c];
-        if (isSquareAttacked(after, m.to.r, m.to.c, opp) && (!cap || ENGINE_VALUES[moved.type] > ENGINE_VALUES[cap.type])) {
-          if (level === "easy" && moved.type === "q") s -= 500;
-        }
-        if (level === "easy") s += (Math.random() - 0.5) * 160;
-        else if (level === "medium") s += (Math.random() - 0.5) * 30;
-
-        if (s > bestScore + 15) { bestScore = s; bestMoves = [m]; }
-        else if (Math.abs(s - bestScore) <= 15) bestMoves.push(m);
+    function recordGameResult(resultText) {
+      if (!activeProfile) return;
+      const now = new Date();
+      const dateStr = `${now.getDate()}.${now.getMonth() + 1}.${now.getFullYear()}`;
+      const modeLabel = gameMode === "bot" ? `Bot (${difficulty})` : gameMode === "coach" ? "Eğitmen" : "Arkadaş";
+      activeProfile.history = activeProfile.history || [];
+      activeProfile.history.unshift({
+        players: `${activeProfile.name} vs ${gameMode === "friend" ? "Arkadaş" : "Bot"}`,
+        mode: `${modeLabel} • ${selectedMinutes}dk`,
+        result: resultText,
+        moves: `${moveHistory.length} hamle`,
+        date: dateStr
+      });
+      if (resultText.includes("Kazandı")) {
+        activeProfile.elo = (activeProfile.elo || 1200) + 12;
+      } else if (resultText.includes("Kaybetti")) {
+        activeProfile.elo = Math.max(400, (activeProfile.elo || 1200) - 8);
       }
-      return bestMoves[Math.floor(Math.random() * bestMoves.length)];
-    }
-
-    function pickRandom(list) {
-      return list[Math.floor(Math.random() * list.length)];
-    }
-
-    function generateCoachReply(afterBoard, move, moving, captured) {
-      const toSq = `${FILES[move.to.c]}${8 - move.to.r}`;
-      const pName = PIECE_NAMES[moving.type];
-      const isCenter = (move.to.r === 3 || move.to.r === 4) && (move.to.c === 3 || move.to.c === 4);
-
-      if (isEndgameNearCheckmate(afterBoard, "w")) {
-        return pickRandom([
-          `Şah mata yaklaştın, bu senin adına iyi! Son hamleleri dikkatli oyna.`,
-          `Oyun sonuna doğru şah mata yaklaştın! Güzel bir final geliyor.`
-        ]);
-      }
-      if (isSquareAttacked(afterBoard, move.to.r, move.to.c, "b") && (!captured || CAPTURE_POINTS[moving.type] > CAPTURE_POINTS[captured.type])) {
-        return pickRandom([
-          `Burada bir hata var gibi: ${pName} taşın ${toSq} karesinde tehlikede. İstersen 'Hamleyi Baştan Yap' diyerek tekrar deneyebilirsin!`,
-          `${toSq} karesi ${pName} taşın için riskli görünüyor. Hatamızı düzeltip baştan yapmak ister misin?`
-        ]);
-      }
-      if (isInCheck(afterBoard, "b")) {
-        return pickRandom([
-          `Güzel şah! ${pName} ile ${toSq} karesinden baskı kurdun.`,
-          `Rakip şaha ${toSq} karesinden şah çektin, güzel hamle.`
-        ]);
-      }
-      if (captured) {
-        const capName = PIECE_NAMES[captured.type];
-        const pts = CAPTURE_POINTS[captured.type] || 0;
-        return pickRandom([
-          `Bunu buraya getirmen çok iyi bir fikir! ${capName} taşını aldın (+${pts} puan).`,
-          `Çok iyi yakaladın, ${capName} alarak +${pts} puan kazandın.`
-        ]);
-      }
-      if (moving.type === "p" && isCenter) {
-        return pickRandom([
-          `Bunu buraya getirmen çok iyi bir fikir! Merkezi güçlendirdin.`,
-          `Böyle yapman çok iyi; ${toSq} piyonuyla merkezi tutuyorsun.`
-        ]);
-      }
-      if (moving.type === "n" || moving.type === "b") {
-        return pickRandom([
-          `Bunu buraya getirmen çok iyi bir fikir! ${pName} taşın artık daha aktif.`,
-          `Taşını ${toSq} karesine getirmek çok iyi bir seçim oldu.`
-        ]);
-      }
-      if (moving.type === "p") {
-        return pickRandom([
-          `Piyonunu ${toSq} karesine sürdün, tahtada alan açmaya devam ediyorsun.`,
-          `${toSq} piyon sürüşüyle ilerliyorsun; bakalım devamı nasıl gelecek.`
-        ]);
-      }
-      return pickRandom([
-        `Hamleni ${toSq} karesine oynadın. Şimdi sıra bende!`,
-        `${toSq} hamlesini gördüm, şimdi ben de kendi planımı uygulayacağım.`
-      ]);
-    }
-
-    function updateElo(outcomeType) {
-      if (eloAwarded || mode === "friend" || mode === "online") return;
-      eloAwarded = true;
-      let delta = 0;
-      if (outcomeType === "win") {
-        const base = difficulty === "easy" ? 10 : difficulty === "medium" ? 16 : 22;
-        delta = Math.max(4, base + Math.round(materialScore * 0.5));
-      } else if (outcomeType === "draw") {
-        delta = Math.random() < 0.5 ? 2 : 3;
-      } else {
-        const lossBase = Math.floor(Math.random() * 11) + 10;
-        const extraPenalty = materialScore < 0 ? Math.min(8, Math.abs(Math.round(materialScore * 0.4))) : 0;
-        delta = -(lossBase + extraPenalty);
-      }
-      elo = Math.max(100, elo + delta);
-      localStorage.setItem("satrancoyna_elo", String(elo));
-      eloValueEl.textContent = `${elo} (${delta >= 0 ? "+" : ""}${delta})`;
-    }
-
-    function checkGameEnd() {
-      const legal = getAllLegalMoves(board, turn);
-      if (legal.length > 0) return false;
-      gameOver = true;
-      botThinking = false;
-      stopTimer();
-      recordActivityForStreak();
-
-      if (isInCheck(board, turn)) {
-        const winner = turn === "w" ? "Siyah" : "Beyaz";
-        statusBox.innerHTML = `<strong>Şah Mat!</strong> Kazanan: <strong>${winner}</strong>.`;
-        playSound("checkmate");
-        if (winner === "Beyaz") {
-          updateElo("win");
-          addHistoryEntry("Kazandın");
-          if (mode === "coach") setCoachMessage("Tebrikler! Şah mat ettin, çok güzel bir oyundu!");
-        } else {
-          updateElo("loss");
-          addHistoryEntry("Kaybettin");
-          if (mode === "coach") setCoachMessage("Şah mat oldu! Yeni oyunda tekrar deneyebilirsin.");
-        }
-      } else {
-        statusBox.innerHTML = `<strong>Pat (Berabere)!</strong>`;
-        playSound("draw");
-        updateElo("draw");
-        addHistoryEntry("Berabere");
-      }
-      return true;
-    }
-
-    function executeMove(move, emitOnline = true) {
-      if (gameOver) return;
-      saveSnapshot();
-      recordActivityForStreak();
-
-      const moving = board[move.from.r][move.from.c];
-      const captured = board[move.to.r][move.to.c];
-
-      if (captured) {
-        const pts = CAPTURE_POINTS[captured.type] || 0;
-        if (moving.color === "w") {
-          capturedWhite.push(UNICODE.b[captured.type]);
-          materialScore += pts;
-        } else {
-          capturedBlack.push(UNICODE.w[captured.type]);
-          materialScore -= pts;
-        }
-        updateProfileUI();
-      }
-
-      moveHistory.push(`${moving.color === "w" ? "Beyaz" : "Siyah"}: ${formatMoveNotation(board, move)}`);
-      const nextBoard = applyMoveToBoard(board, move);
-      board = nextBoard;
-      lastMove = { from: move.from, to: move.to };
-      hintMove = null;
-      selected = null;
-      legalMovesForSelected = [];
-      turn = turn === "w" ? "b" : "w";
-
-      if (mode === "online" && emitOnline && ws && ws.readyState === WebSocket.OPEN) {
-        ws.send(JSON.stringify({ type: "move", move }));
-      }
-
-      renderAll();
-      if (checkGameEnd()) return;
-
-      const inCheck = isInCheck(board, turn);
-      if (inCheck) playSound("check");
-      else if (captured) playSound("capture");
-      else playSound("move");
-
-      statusBox.innerHTML = `Sıra: <strong>${turn === "w" ? "Beyaz" : "Siyah"}</strong>${inCheck ? " • <strong>Şah!</strong>" : ""}`;
-      if (mode === "coach" && moving.color === "w") {
-        setCoachMessage(generateCoachReply(nextBoard, move, moving, captured), true);
-      }
-
-      if ((mode === "bot" || mode === "coach") && turn === "b" && !gameOver) {
-        botThinking = true;
-        if (mode === "coach") {
-          coachText.textContent = "Eğitmen düşünüyor...";
-        } else {
-          statusBox.innerHTML = `Sıra: <strong>Siyah (Bot)</strong> • Bot düşünüyor...`;
-        }
-        const thinkMs = 2500 + Math.floor(Math.random() * 501);
-        setTimeout(() => {
-          botThinking = false;
-          if (gameOver || turn !== "b") return;
-          const botMove = chooseBotMove(board, "b", difficulty);
-          if (botMove) executeMove(botMove, false);
-        }, thinkMs);
-      }
-    }
-
-    function undoOneSnapshot() {
-      if (!snapshotStack.length) return false;
-      const prev = snapshotStack.pop();
-      board = prev.board; turn = prev.turn; lastMove = prev.lastMove;
-      capturedWhite = prev.capturedWhite; capturedBlack = prev.capturedBlack;
-      materialScore = prev.materialScore;
-      moveHistory = prev.moveHistory; gameOver = prev.gameOver; eloAwarded = prev.eloAwarded;
-      selected = null; legalMovesForSelected = []; hintMove = null;
-      return true;
-    }
-
-    function attachCoordinates(sq, vr, vc, r, c) {
-      if (vc === 0) {
-        const rankSpan = document.createElement("span");
-        rankSpan.className = "coord-rank";
-        rankSpan.textContent = String(8 - r);
-        sq.appendChild(rankSpan);
-      }
-      if (vr === 7) {
-        const fileSpan = document.createElement("span");
-        fileSpan.className = "coord-file";
-        fileSpan.textContent = FILES[c];
-        sq.appendChild(fileSpan);
-      }
+      persistCurrentProfile();
+      renderProfileHeader();
     }
 
     function renderBoard() {
+      const boardEl = document.getElementById("board");
       boardEl.innerHTML = "";
-      const flip = mode === "online" && onlineColor === "b";
-      for (let vr = 0; vr < 8; vr++) {
-        for (let vc = 0; vc < 8; vc++) {
-          const r = flip ? 7 - vr : vr;
-          const c = flip ? 7 - vc : vc;
-
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
           const sq = document.createElement("div");
-          sq.className = `square ${(r + c) % 2 === 0 ? "light" : "dark"}`;
-          attachCoordinates(sq, vr, vc, r, c);
-          if (selected && selected.r === r && selected.c === c) sq.classList.add("selected");
-          if (lastMove && ((lastMove.from.r === r && lastMove.from.c === c) || (lastMove.to.r === r && lastMove.to.c === c))) sq.classList.add("last-move");
-          if (hintMove && hintMove.from.r === r && hintMove.from.c === c) sq.classList.add("hint-from");
-          if (hintMove && hintMove.to.r === r && hintMove.to.c === c) sq.classList.add("hint-to");
-          const targetMove = legalMovesForSelected.find(m => m.to.r === r && m.to.c === c);
-          if (targetMove) sq.classList.add(board[r][c] ? "capture-ring" : "move-dot");
-          const p = board[r][c];
-          if (p) {
+          const isLight = (r + c) % 2 === 0;
+          sq.className = `square ${isLight ? "light" : "dark"}`;
+          sq.dataset.r = r;
+          sq.dataset.c = c;
+
+          if (selected && selected.r === r && selected.c === c) {
+            sq.classList.add("selected");
+          }
+          if (lastMove && ((lastMove.fr === r && lastMove.fc === c) || (lastMove.tr === r && lastMove.tc === c))) {
+            sq.classList.add("last-move");
+          }
+          if (hintMove && ((hintMove.fr === r && hintMove.fc === c) || (hintMove.tr === r && hintMove.tc === c))) {
+            sq.classList.add("hint-square");
+          }
+          const targetMatch = legalForSelected.find((m) => m.r === r && m.c === c);
+          if (targetMatch) {
+            if (board[r][c]) sq.classList.add("capture-ring");
+            else sq.classList.add("move-dot");
+          }
+
+          const piece = board[r][c];
+          if (piece) {
             const span = document.createElement("span");
-            span.className = p.color === "w" ? "piece-white" : "piece-black";
-            span.textContent = UNICODE[p.color][p.type];
+            span.className = piece.color === "w" ? "piece-white" : "piece-black";
+            span.textContent = UNICODE[piece.color][piece.type];
             sq.appendChild(span);
           }
-          sq.addEventListener("click", () => {
-            if (gameOver || botThinking) return;
-            if ((mode === "bot" || mode === "coach") && turn === "b") return;
-            if (mode === "online" && (!onlineReady || turn !== onlineColor)) return;
 
-            if (selected) {
-              const chosen = legalMovesForSelected.find(m => m.to.r === r && m.to.c === c);
-              if (chosen) { executeMove(chosen, true); return; }
-            }
-            if (board[r][c]?.color === turn) {
-              selected = { r, c };
-              legalMovesForSelected = getLegalMovesForSquare(board, r, c);
-            } else {
-              selected = null;
-              legalMovesForSelected = [];
-            }
-            renderBoard();
-          });
+          sq.addEventListener("click", () => onSquareClick(r, c));
           boardEl.appendChild(sq);
         }
       }
+
+      document.getElementById("capturedByWhite").textContent =
+        capturedB.length ? "Alınan: " + capturedB.map((t) => UNICODE.b[t]).join(" ") : "";
+      document.getElementById("capturedByBlack").textContent =
+        capturedW.length ? "Alınan: " + capturedW.map((t) => UNICODE.w[t]).join(" ") : "";
+      document.getElementById("movesList").innerHTML =
+        moveHistory.length ? moveHistory.join(", ") : "Henüz hamle yapılmadı.";
+      updateClocksUI();
     }
 
-    function renderAll() {
-      renderBoard();
-      capturedByWhiteEl.textContent = capturedWhite.join(" ");
-      capturedByBlackEl.textContent = capturedBlack.join(" ");
-      updateClocksUI();
-      updateProfileUI();
-      movesListEl.innerHTML = moveHistory.length ? moveHistory.map((m, i) => `${i + 1}. ${m}`).join("<br>") : "Henüz hamle yapılmadı.";
-      movesListEl.scrollTop = movesListEl.scrollHeight;
+    function coordName(r, c) {
+      return `${FILES[c]}${8 - r}`;
+    }
 
-      const diffNames = { easy: "Kolay", medium: "Orta", hard: "Zor" };
-      if (mode === "bot") {
-        topPlayerLabel.textContent = `Siyah • Bot (${diffNames[difficulty]})`;
-        bottomPlayerLabel.textContent = `Beyaz • ${userFlag} ${username || "Sen"}`;
-        difficultySection.classList.remove("hidden");
-        coachBox.classList.add("hidden");
-        onlinePanel.classList.add("hidden");
-      } else if (mode === "coach") {
-        topPlayerLabel.textContent = `Siyah • Eğitmen (${diffNames[difficulty]})`;
-        bottomPlayerLabel.textContent = `Beyaz • ${userFlag} ${username || "Sen"}`;
-        difficultySection.classList.remove("hidden");
-        coachBox.classList.remove("hidden");
-        onlinePanel.classList.add("hidden");
-      } else if (mode === "online") {
-        topPlayerLabel.textContent = onlineColor === "w" ? "Siyah • Çevrimiçi Rakip" : "Beyaz • Çevrimiçi Rakip";
-        bottomPlayerLabel.textContent = `${onlineColor === "w" ? "Beyaz" : "Siyah"} • ${userFlag} ${username || "Sen"}`;
-        difficultySection.classList.add("hidden");
-        coachBox.classList.add("hidden");
-        onlinePanel.classList.remove("hidden");
+    function executeMove(fr, fc, tr, tc) {
+      undoStack.push({
+        board: cloneBoard(board),
+        turn,
+        lastMove: lastMove ? { ...lastMove } : null,
+        moveHistory: [...moveHistory],
+        capturedW: [...capturedW],
+        capturedB: [...capturedB],
+        gameOver
+      });
+
+      const moving = { ...board[fr][fc] };
+      const captured = board[tr][tc];
+      if (captured) {
+        if (captured.color === "w") capturedW.push(captured.type);
+        else capturedB.push(captured.type);
+        if (activeProfile && moving.color === "w") {
+          activeProfile.matScore = (activeProfile.matScore || 0) + (PIECE_VAL[captured.type] || 1);
+          persistCurrentProfile();
+          renderProfileHeader();
+        }
+      }
+
+      if (moving.type === "p" && (tr === 0 || tr === 7)) {
+        moving.type = "q";
+      }
+
+      board[tr][tc] = moving;
+      board[fr][fc] = null;
+      lastMove = { fr, fc, tr, tc };
+      hintMove = null;
+      moveHistory.push(`${coordName(fr, fc)}-${coordName(tr, tc)}`);
+      turn = turn === "w" ? "b" : "w";
+      selected = null;
+      legalForSelected = [];
+
+      const hasAnyMove = (() => {
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            if (board[r][c] && board[r][c].color === turn && getLegalMoves(board, r, c).length > 0) {
+              return true;
+            }
+          }
+        }
+        return false;
+      })();
+
+      const inCheck = isKingInCheck(board, turn);
+      if (!hasAnyMove) {
+        gameOver = true;
+        clearInterval(clockInterval);
+        if (inCheck) {
+          const winner = turn === "w" ? "Siyah" : "Beyaz";
+          document.getElementById("statusBox").innerHTML = `Şah mat! Kazanan: <strong>${winner}</strong>.`;
+          recordGameResult(winner === "Beyaz" ? "Kazandı (Mat)" : "Kaybetti (Mat)");
+        } else {
+          document.getElementById("statusBox").innerHTML = "Pat! Oyun <strong>berabere</strong> bitti.";
+          recordGameResult("Berabere");
+        }
       } else {
-        topPlayerLabel.textContent = "Siyah • 2. Oyuncu";
-        bottomPlayerLabel.textContent = `Beyaz • ${userFlag} ${username || "1. Oyuncu"}`;
-        difficultySection.classList.add("hidden");
-        coachBox.classList.add("hidden");
-        onlinePanel.classList.add("hidden");
+        document.getElementById("statusBox").innerHTML =
+          `Sıra: <strong>${turn === "w" ? "Beyaz" : "Siyah"}</strong>${inCheck ? " • <strong>Şah!</strong>" : ""}`;
+      }
+
+      renderBoard();
+
+      if (!gameOver && gameMode === "bot" && turn === "b") {
+        setTimeout(makeBotMove, 260);
       }
     }
 
-    function connectOnlineSocket() {
-      if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
-      onlineConnBadge.textContent = "Bağlanıyor...";
-      ws = new WebSocket("ws://localhost:8080");
-      ws.onopen = () => {
-        onlineConnBadge.textContent = "Bağlı";
-      };
-      ws.onclose = () => {
-        onlineConnBadge.textContent = "Bağlantı Yok";
-      };
-      ws.onerror = () => {
-        onlineConnBadge.textContent = "Sunucu Kapalı";
-        onlineRoomInfo.textContent = "Sunucu kapalı: önce 'node server.js' çalıştır.";
-      };
-      ws.onmessage = (ev) => {
-        const msg = JSON.parse(ev.data);
-        if (msg.type === "room_joined") {
-          onlineRoomCode = msg.code;
-          onlineColor = msg.color;
-          onlineReady = !msg.waiting;
-          onlineRoomInfo.textContent = msg.waiting
-            ? `Oda ${msg.code} kuruldu (Beyaz). Rakip bekleniyor...`
-            : `Oda ${msg.code} bağlandı (Siyah). Oyun başladı!`;
-          board = createInitialBoard();
-          turn = "w";
-          moveHistory = [];
-          gameOver = false;
-          renderAll();
-          statusBox.innerHTML = onlineReady
-            ? "Sıra: <strong>Beyaz</strong> • Çevrimiçi maç başladı!"
-            : "Rakibin odaya katılması bekleniyor...";
-        } else if (msg.type === "game_ready") {
-          onlineReady = true;
-          onlineRoomInfo.textContent = `Oda ${onlineRoomCode}: Rakip katıldı!`;
-          statusBox.innerHTML = "Sıra: <strong>Beyaz</strong> • Rakip katıldı!";
-          renderAll();
-        } else if (msg.type === "opponent_move") {
-          executeMove(msg.move, false);
-        } else if (msg.type === "opponent_reset") {
-          board = createInitialBoard();
-          turn = "w";
-          moveHistory = [];
-          gameOver = false;
-          renderAll();
-          statusBox.innerHTML = "Sıra: <strong>Beyaz</strong> • Tahta sıfırlandı.";
-        } else if (msg.type === "opponent_left") {
-          onlineReady = false;
-          onlineRoomInfo.textContent = "Rakip odadan ayrıldı.";
-          statusBox.textContent = "Rakip odadan ayrıldı.";
-        } else if (msg.type === "error") {
-          onlineRoomInfo.textContent = msg.message;
+    function makeBotMove() {
+      if (gameOver || turn !== "b") return;
+      const candidates = [];
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (board[r][c] && board[r][c].color === "b") {
+            for (const m of getLegalMoves(board, r, c)) {
+              const target = board[m.r][m.c];
+              let score = target ? PIECE_VAL[target.type] * 10 : Math.random() * 2;
+              if (difficulty === "easy") score += Math.random() * 18;
+              else if (difficulty === "hard") score += (3.5 - Math.abs(3.5 - m.r)) + (3.5 - Math.abs(3.5 - m.c));
+              candidates.push({ fr: r, fc: c, tr: m.r, tc: m.c, score });
+            }
+          }
         }
-      };
+      }
+      if (!candidates.length) return;
+      candidates.sort((a, b) => b.score - a.score);
+      const pick = difficulty === "easy"
+        ? candidates[Math.floor(Math.random() * candidates.length)]
+        : candidates[0];
+      executeMove(pick.fr, pick.fc, pick.tr, pick.tc);
     }
 
-    function openGame(selectedMode) {
-      mode = selectedMode;
-      homeView.classList.add("hidden");
-      challengeView.classList.add("hidden");
-      gameView.classList.remove("hidden");
+    function onSquareClick(r, c) {
+      if (gameOver) return;
+      if (gameMode === "bot" && turn !== "w") return;
+
+      const piece = board[r][c];
+      if (selected) {
+        const isLegal = legalForSelected.some((m) => m.r === r && m.c === c);
+        if (isLegal) {
+          executeMove(selected.r, selected.c, r, c);
+          return;
+        }
+      }
+
+      if (piece && piece.color === turn) {
+        selected = { r, c };
+        legalForSelected = getLegalMoves(board, r, c);
+      } else {
+        selected = null;
+        legalForSelected = [];
+      }
+      renderBoard();
+    }
+
+    function resetGameState() {
+      clearInterval(clockInterval);
       board = createInitialBoard();
       turn = "w";
       selected = null;
-      legalMovesForSelected = [];
+      legalForSelected = [];
       lastMove = null;
       hintMove = null;
-      capturedWhite = [];
-      capturedBlack = [];
-      materialScore = 0;
       moveHistory = [];
-      snapshotStack = [];
+      undoStack = [];
+      capturedW = [];
+      capturedB = [];
       gameOver = false;
-      eloAwarded = false;
-      botThinking = false;
-      whiteSeconds = selectedMinutes * 60;
-      blackSeconds = selectedMinutes * 60;
-      recordActivityForStreak();
-
-      if (mode === "online") {
-        onlineReady = false;
-        onlineRoomCode = null;
-        statusBox.textContent = "Çevrimiçi mod: Oda kur veya kod girerek katıl.";
-        connectOnlineSocket();
-      } else {
-        statusBox.innerHTML = "Sıra: <strong>Beyaz</strong> • Hamleni yap!";
-      }
-      if (mode === "coach") setCoachMessage("Yeni oyun başladı! Düşünerek hamle yapmanı bekliyorum.", false);
-      renderAll();
-      startTimer();
+      whiteSec = selectedMinutes * 60;
+      blackSec = selectedMinutes * 60;
+      document.getElementById("statusBox").innerHTML = "Sıra: <strong>Beyaz</strong> • Hamleni yap!";
+      document.getElementById("topPlayerLabel").textContent =
+        gameMode === "friend" ? "Siyah • Arkadaş" : `Siyah • Bot (${difficulty})`;
+      document.getElementById("bottomPlayerLabel").textContent =
+        `Beyaz • ${activeProfile ? activeProfile.name : "Sen"}`;
+      document.getElementById("coachBox").classList.toggle("hidden", gameMode !== "coach");
+      document.getElementById("difficultySection").classList.toggle("hidden", gameMode === "friend");
+      renderBoard();
+      startClockTimer();
     }
 
-    document.getElementById("createRoomBtn").addEventListener("click", () => {
-      connectOnlineSocket();
-      const custom = roomCodeInput.value.trim().toUpperCase();
-      const code = custom || Math.random().toString(36).substring(2, 6).toUpperCase();
-      roomCodeInput.value = code;
-      setTimeout(() => {
-        if (ws && ws.readyState === WebSocket.OPEN) {
-          ws.send(JSON.stringify({ type: "create_room", code }));
+    document.getElementById("hintBtn").addEventListener("click", () => {
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (board[r][c] && board[r][c].color === turn) {
+            const ms = getLegalMoves(board, r, c);
+            if (ms.length) {
+              hintMove = { fr: r, fc: c, tr: ms[0].r, tc: ms[0].c };
+              document.getElementById("coachText").textContent =
+                `İpucu: ${coordName(r, c)} taşını ${coordName(ms[0].r, ms[0].c)} karesine oynayabilirsin.`;
+              renderBoard();
+              return;
+            }
+          }
         }
-      }, ws && ws.readyState === WebSocket.OPEN ? 0 : 250);
-    });
-
-    document.getElementById("joinRoomBtn").addEventListener("click", () => {
-      connectOnlineSocket();
-      const code = roomCodeInput.value.trim().toUpperCase();
-      if (!code) {
-        onlineRoomInfo.textContent = "Lütfen bir oda kodu gir.";
-        return;
       }
-      setTimeout(() => {
-        if (ws && ws.readyState === WebSocket.OPEN) {
-          ws.send(JSON.stringify({ type: "join_room", code }));
-        }
-      }, ws && ws.readyState === WebSocket.OPEN ? 0 : 250);
     });
 
-    // TAHTA ÜZERİNDE BULMACA / DERS FONKSİYONLARI
+    document.getElementById("newGameBtn").addEventListener("click", resetGameState);
+    document.getElementById("undoBtn").addEventListener("click", () => {
+      const steps = gameMode === "bot" ? 2 : 1;
+      for (let i = 0; i < steps && undoStack.length > 0; i++) {
+        const snap = undoStack.pop();
+        board = snap.board;
+        turn = snap.turn;
+        lastMove = snap.lastMove;
+        moveHistory = snap.moveHistory;
+        capturedW = snap.capturedW;
+        capturedB = snap.capturedB;
+        gameOver = snap.gameOver;
+      }
+      selected = null;
+      legalForSelected = [];
+      hintMove = null;
+      document.getElementById("statusBox").innerHTML = `Sıra: <strong>${turn === "w" ? "Beyaz" : "Siyah"}</strong>`;
+      renderBoard();
+      startClockTimer();
+    });
+
+    let challengeBoardData = Array.from({ length: 8 }, () => Array(8).fill(null));
+    let challengeSel = null;
+    let challengeTarget = { fr: 2, fc: 4, tr: 0, tc: 4 };
+    let currentTipText = "";
+
+    function setupChallenge(modeType) {
+      challengeBoardData = Array.from({ length: 8 }, () => Array(8).fill(null));
+      challengeSel = null;
+      if (modeType === "puzzle") {
+        challengeBoardData[0][4] = { color: "b", type: "k" };
+        challengeBoardData[1][3] = { color: "b", type: "p" };
+        challengeBoardData[1][5] = { color: "b", type: "p" };
+        challengeBoardData[2][4] = { color: "w", type: "r" };
+        challengeTarget = { fr: 2, fc: 4, tr: 0, tc: 4 };
+        currentTipText = "e6 kalesini e8 karesine oynayarak mat yap.";
+        document.getElementById("challengeTitle").textContent = "🧩 Günlük Bulmaca";
+        document.getElementById("challengeCoachSpeech").textContent = "Siyah şah e8'de; kaleni e8'e sürerek şah mat kur!";
+        document.getElementById("challengeDesc").textContent = "Beyaz kaleyle tek hamlede mat pozisyonu oluştur.";
+      } else {
+        challengeBoardData[6][4] = { color: "w", type: "p" };
+        challengeBoardData[1][4] = { color: "b", type: "p" };
+        challengeBoardData[7][4] = { color: "w", type: "k" };
+        challengeBoardData[0][4] = { color: "b", type: "k" };
+        challengeTarget = { fr: 6, fc: 4, tr: 4, tc: 4 };
+        currentTipText = "e2 piyonunu e4 karesine sürerek merkezi kontrol et.";
+        document.getElementById("challengeTitle").textContent = "🎓 Başlangıç Dersi";
+        document.getElementById("challengeCoachSpeech").textContent = "Açılışta merkezi tutmak önemlidir. e2 piyonunu e4'e oynat!";
+        document.getElementById("challengeDesc").textContent = "e2'deki piyonu e4 karesine sür.";
+      }
+      document.getElementById("challengeStatus").textContent = "Taşını seç ve hedef kareye tıkla.";
+      renderChallengeBoard();
+    }
+
     function renderChallengeBoard() {
-      challengeBoardEl.innerHTML = "";
+      const el = document.getElementById("challengeBoard");
+      el.innerHTML = "";
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
           const sq = document.createElement("div");
           sq.className = `square ${(r + c) % 2 === 0 ? "light" : "dark"}`;
-          attachCoordinates(sq, r, c, r, c);
-          if (cSelected && cSelected.r === r && cSelected.c === c) {
+          if (challengeSel && challengeSel.r === r && challengeSel.c === c) {
             sq.classList.add("selected");
           }
-          const p = cBoard[r][c];
+          const p = challengeBoardData[r][c];
           if (p) {
-            const span = document.createElement("span");
-            span.className = p.color === "w" ? "piece-white" : "piece-black";
-            span.textContent = UNICODE[p.color][p.type];
-            sq.appendChild(span);
+            const s = document.createElement("span");
+            s.className = p.color === "w" ? "piece-white" : "piece-black";
+            s.textContent = UNICODE[p.color][p.type];
+            sq.appendChild(s);
           }
           sq.addEventListener("click", () => {
-            if (cSolved || !activeChallenge) return;
-            if (cSelected) {
-              if (cSelected.r === activeChallenge.targetFrom.r && cSelected.c === activeChallenge.targetFrom.c &&
-                  r === activeChallenge.targetTo.r && c === activeChallenge.targetTo.c) {
-                const movingPiece = cBoard[cSelected.r][cSelected.c];
-                cBoard[r][c] = movingPiece;
-                cBoard[cSelected.r][cSelected.c] = null;
-                cSelected = null;
-                cSolved = true;
-                playSound("checkmate");
+            if (challengeSel) {
+              if (
+                challengeSel.r === challengeTarget.fr &&
+                challengeSel.c === challengeTarget.fc &&
+                r === challengeTarget.tr &&
+                c === challengeTarget.tc
+              ) {
+                challengeBoardData[r][c] = challengeBoardData[challengeSel.r][challengeSel.c];
+                challengeBoardData[challengeSel.r][challengeSel.c] = null;
+                challengeSel = null;
+                document.getElementById("challengeStatus").innerHTML = "<strong>Tebrikler! Doğru hamle.</strong>";
                 renderChallengeBoard();
-
-                if (activeChallengeType === "puzzle") {
-                  lastSolvedPuzzleNumber = Math.max(lastSolvedPuzzleNumber, activeChallenge.number);
-                  localStorage.setItem("satrancoyna_solved_puzzle_num", String(lastSolvedPuzzleNumber));
-                  recordActivityForStreak();
-                  document.getElementById("challengeCoachSpeech").textContent = activeChallenge.doneMsg;
-                  speakCoach(activeChallenge.doneMsg);
-                  document.getElementById("challengeStatus").innerHTML = `<strong>Tamamlandı!</strong> ${activeChallenge.doneMsg}`;
-                } else if (activeChallengeType === "lesson") {
-                  if (!completedLessons.includes(activeChallenge.number)) {
-                    completedLessons.push(activeChallenge.number);
-                    localStorage.setItem("satrancoyna_lessons", JSON.stringify(completedLessons));
-                  }
-                  if (!cLessonCounted) {
-                    cLessonCounted = true;
-                    incrementTodayLessonsDone();
-                  }
-                  recordActivityForStreak();
-                  const reply = "Doğru! Harika yaptın. İstersen 'Sonraki Ders' düğmesine basabilirsin.";
-                  document.getElementById("challengeCoachSpeech").textContent = reply;
-                  speakCoach(reply);
-                  document.getElementById("challengeStatus").innerHTML = `<strong>Doğru!</strong> ${activeChallenge.doneMsg}`;
-                  nextLessonBtn.classList.remove("hidden");
-                }
-                return;
-              } else {
-                cSelected = null;
-                renderChallengeBoard();
-                const errMsg = "Bu hamle hedef hamle değil (veya şah yenmez). Tekrar deneyebilirsin!";
-                document.getElementById("challengeCoachSpeech").textContent = errMsg;
-                speakCoach(errMsg);
-                document.getElementById("challengeStatus").textContent = errMsg;
                 return;
               }
+              challengeSel = null;
+            } else if (p && p.color === "w") {
+              challengeSel = { r, c };
             }
-            if (p && p.color === "w") {
-              cSelected = { r, c };
-              renderChallengeBoard();
-            }
+            renderChallengeBoard();
           });
-          challengeBoardEl.appendChild(sq);
+          el.appendChild(sq);
         }
       }
     }
-
-    function openChallenge(type, specificLessonNum = null) {
-      stopTimer();
-      activeChallengeType = type;
-      nextLessonBtn.classList.add("hidden");
-      cLessonCounted = false;
-
-      if (type === "puzzle") {
-        const pNum = getCurrentPuzzleNumber();
-        activeChallenge = buildPuzzleChallenge(pNum);
-        cBoard = cloneBoard(activeChallenge.board);
-        cSelected = null;
-
-        if (lastSolvedPuzzleNumber >= pNum) {
-          cSolved = true;
-          homeView.classList.add("hidden");
-          gameView.classList.add("hidden");
-          challengeView.classList.remove("hidden");
-          document.getElementById("challengeTitle").textContent = activeChallenge.title;
-          document.getElementById("challengeDesc").textContent = activeChallenge.desc;
-          const doneText = `Bugünkü bulmacayı zaten çözdün! Yarın Günlük Bulmaca #${pNum + 1} açılacak.`;
-          document.getElementById("challengeCoachSpeech").textContent = doneText;
-          speakCoach(doneText);
-          document.getElementById("challengeStatus").innerHTML = `<strong>Bugünkü Bulmaca Tamamlandı!</strong>`;
-          renderChallengeBoard();
-          return;
-        }
-
-        cSolved = false;
-        homeView.classList.add("hidden");
-        gameView.classList.add("hidden");
-        challengeView.classList.remove("hidden");
-        document.getElementById("challengeTitle").textContent = activeChallenge.title;
-        document.getElementById("challengeDesc").textContent = activeChallenge.desc;
-        document.getElementById("challengeCoachSpeech").textContent = activeChallenge.coachIntro;
-        speakCoach(activeChallenge.coachIntro);
-        document.getElementById("challengeStatus").textContent = "Eğitmenin dediği gibi taşı hareket ettir!";
-        renderChallengeBoard();
-      } else {
-        const todayDone = getTodayLessonsDoneCount();
-        if (todayDone >= 4) {
-          const limitMsg = "Bugün 4 ders hakkını da tamamladın! Günde sadece 4 ders yapılabilir; yarın yeni derslere devam edebilirsin.";
-          homeView.classList.add("hidden");
-          gameView.classList.add("hidden");
-          challengeView.classList.remove("hidden");
-          activeChallenge = buildLessonChallenge(1);
-          cBoard = cloneBoard(activeChallenge.board);
-          cSelected = null;
-          cSolved = true;
-          document.getElementById("challengeTitle").textContent = "Günlük Ders Sınırı (4/4 Tamamlandı)";
-          document.getElementById("challengeDesc").textContent = limitMsg;
-          document.getElementById("challengeCoachSpeech").textContent = limitMsg;
-          speakCoach(limitMsg);
-          document.getElementById("challengeStatus").innerHTML = `<strong>Bugünkü 4 Ders Tamamlandı</strong>`;
-          renderChallengeBoard();
-          return;
-        }
-
-        const lNum = specificLessonNum || getNextLessonNumber();
-        activeChallenge = buildLessonChallenge(lNum);
-        cBoard = cloneBoard(activeChallenge.board);
-        cSelected = null;
-        cSolved = false;
-        homeView.classList.add("hidden");
-        gameView.classList.add("hidden");
-        challengeView.classList.remove("hidden");
-        document.getElementById("challengeTitle").textContent = activeChallenge.title;
-        document.getElementById("challengeDesc").textContent = activeChallenge.desc;
-        document.getElementById("challengeCoachSpeech").textContent = activeChallenge.coachIntro;
-        speakCoach(activeChallenge.coachIntro);
-        document.getElementById("challengeStatus").textContent = `Bugün yapılan ders: ${todayDone}/4 • Tahtada hamleni yap!`;
-        renderChallengeBoard();
-      }
-    }
-
-    document.getElementById("openDailyPuzzleBtn").addEventListener("click", () => openChallenge("puzzle"));
-    document.getElementById("openLessonBtn").addEventListener("click", () => openChallenge("lesson"));
-
-    nextLessonBtn.addEventListener("click", () => {
-      const todayDone = getTodayLessonsDoneCount();
-      if (todayDone >= 4) {
-        openChallenge("lesson");
-        return;
-      }
-      const nextNum = ((activeChallenge?.number || 1) % 4) + 1;
-      openChallenge("lesson", nextNum);
-    });
 
     document.getElementById("challengeResetBtn").addEventListener("click", () => {
-      if (!activeChallenge) return;
-      cBoard = cloneBoard(activeChallenge.board);
-      cSelected = null;
-      cSolved = false;
-      nextLessonBtn.classList.add("hidden");
-      document.getElementById("challengeCoachSpeech").textContent = activeChallenge.coachIntro;
-      document.getElementById("challengeStatus").textContent = "Tahta sıfırlandı. Hamleni tekrar dene!";
-      renderChallengeBoard();
+      const isPuzzle = document.getElementById("challengeTitle").textContent.includes("Bulmaca");
+      setupChallenge(isPuzzle ? "puzzle" : "lesson");
     });
-
     document.getElementById("challengeTipBtn").addEventListener("click", () => {
-      if (!activeChallenge) return;
-      document.getElementById("challengeCoachSpeech").textContent = activeChallenge.tip;
-      speakCoach(activeChallenge.tip);
-      document.getElementById("challengeStatus").textContent = activeChallenge.tip;
+      document.getElementById("challengeStatus").textContent = "İpucu: " + currentTipText;
     });
 
-    document.getElementById("challengeBackBtn").addEventListener("click", () => {
-      challengeView.classList.add("hidden");
-      homeView.classList.remove("hidden");
-      renderMiniBoards();
-      renderHistoryTable();
-      updateProfileUI();
-    });
+    function buildMiniBoard(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = Array.from({ length: 64 }, (_, i) => {
+        const r = Math.floor(i / 8);
+        const c = i % 8;
+        const cls = (r + c) % 2 === 0 ? "l" : "d";
+        let pieceHtml = "";
+        if (r === 6 && c === 4) pieceHtml = `<span class="piece-white">${UNICODE.w.p}</span>`;
+        if (r === 1 && c === 4) pieceHtml = `<span class="piece-black">${UNICODE.b.p}</span>`;
+        if (r === 7 && c === 6) pieceHtml = `<span class="piece-white">${UNICODE.w.n}</span>`;
+        return `<div class="mini-sq ${cls}">${pieceHtml}</div>`;
+      }).join("");
+    }
 
-    document.querySelectorAll(".time-btn").forEach(btn => {
+    buildMiniBoard("previewDailyPuzzle");
+    buildMiniBoard("previewLesson");
+    buildMiniBoard("previewBot");
+
+    document.querySelectorAll(".time-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".time-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".time-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        selectedMinutes = Number(btn.dataset.min);
+        selectedMinutes = Number(btn.dataset.min || 10);
+        whiteSec = selectedMinutes * 60;
+        blackSec = selectedMinutes * 60;
+        updateClocksUI();
       });
     });
 
-    document.getElementById("startSelectedBtn").addEventListener("click", () => openGame("bot"));
-    document.querySelectorAll("[data-start-mode]").forEach(btn => {
-      btn.addEventListener("click", () => openGame(btn.dataset.startMode));
-    });
-    document.getElementById("openBotBtn").addEventListener("click", () => openGame("bot"));
+    function showView(viewId) {
+      ["homeView", "gameView", "challengeView"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      if (viewId !== "gameView") clearInterval(clockInterval);
+    }
 
-    document.getElementById("backHomeBtn").addEventListener("click", () => {
-      stopTimer();
-      botThinking = false;
-      gameView.classList.add("hidden");
-      homeView.classList.remove("hidden");
-      renderHistoryTable();
+    document.getElementById("startSelectedBtn").addEventListener("click", () => {
+      gameMode = "bot";
+      showView("gameView");
+      resetGameState();
     });
 
-    document.querySelectorAll(".diff-btn").forEach(btn => {
+    document.querySelectorAll("[data-start-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".diff-btn").forEach(b => b.classList.remove("active"));
+        gameMode = btn.dataset.startMode || "bot";
+        showView("gameView");
+        resetGameState();
+      });
+    });
+
+    document.getElementById("openBotBtn").addEventListener("click", () => {
+      gameMode = "bot";
+      showView("gameView");
+      resetGameState();
+    });
+
+    document.getElementById("openDailyPuzzleBtn").addEventListener("click", () => {
+      setupChallenge("puzzle");
+      showView("challengeView");
+    });
+
+    document.getElementById("openLessonBtn").addEventListener("click", () => {
+      setupChallenge("lesson");
+      showView("challengeView");
+    });
+
+    document.getElementById("backHomeBtn").addEventListener("click", () => showView("homeView"));
+    document.getElementById("challengeBackBtn").addEventListener("click", () => showView("homeView"));
+
+    document.querySelectorAll(".diff-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".diff-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        difficulty = btn.dataset.diff;
-        openGame(mode);
+        difficulty = btn.dataset.diff || "medium";
+        document.getElementById("topPlayerLabel").textContent =
+          gameMode === "friend" ? "Siyah • Arkadaş" : `Siyah • Bot (${difficulty})`;
       });
     });
 
-    document.getElementById("newGameBtn").addEventListener("click", () => {
-      openGame(mode);
-      if (mode === "online" && ws && ws.readyState === WebSocket.OPEN) {
-        ws.send(JSON.stringify({ type: "reset_game" }));
-      }
-    });
-
-    document.getElementById("undoBtn").addEventListener("click", () => {
-      if (!snapshotStack.length || botThinking || mode === "online") return;
-      if (mode === "bot" || mode === "coach") {
-        if (turn === "w" && snapshotStack.length >= 2) {
-          undoOneSnapshot();
-          undoOneSnapshot();
-        } else {
-          undoOneSnapshot();
-        }
-      } else {
-        undoOneSnapshot();
-      }
-      statusBox.innerHTML = `Sıra: <strong>${turn === "w" ? "Beyaz" : "Siyah"}</strong> • Hamle geri alındı.`;
-      renderAll();
-    });
-
-    document.getElementById("retryMoveBtn").addEventListener("click", () => {
-      if (botThinking || !snapshotStack.length) return;
-      if (turn === "w" && snapshotStack.length >= 2) {
-        undoOneSnapshot();
-        undoOneSnapshot();
-      } else {
-        undoOneSnapshot();
-      }
-      setCoachMessage("Tamam, hatayı düzelttik! Hamleyi baştan yapabilirsin.", true);
-      statusBox.innerHTML = `Sıra: <strong>Beyaz</strong> • Hamleni baştan yap!`;
-      renderAll();
-    });
-
-    document.getElementById("hintBtn").addEventListener("click", () => {
-      if (gameOver || botThinking || turn !== "w") return;
-      const best = chooseBotMove(board, "w", "hard");
-      if (best) {
-        hintMove = best;
-        setCoachMessage(`İpucu: ${FILES[best.from.c]}${8 - best.from.r} karesindeki taşı ${FILES[best.to.c]}${8 - best.to.r} karesine oynayabilirsin.`, true);
-        renderBoard();
-      }
-    });
-
-    soundToggleBtn.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundToggleBtn.textContent = soundEnabled ? "🔊 Ses: Açık" : "🔇 Ses: Kapalı";
-    });
-
-    voiceToggleBtn.addEventListener("click", () => {
-      voiceEnabled = !voiceEnabled;
-      voiceToggleBtn.textContent = voiceEnabled ? "🗣️ Hoca Sesi: Açık" : "🔇 Hoca Sesi: Kapalı";
-      if (!voiceEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
-    });
-
-    const nameModal = document.getElementById("nameModal");
-    const usernameInput = document.getElementById("usernameInput");
-    usernameBtn.addEventListener("click", () => {
-      usernameInput.value = username;
-      nameModal.classList.remove("hidden");
-    });
-    document.getElementById("saveNameBtn").addEventListener("click", () => {
-      const val = usernameInput.value.trim();
-      if (val) {
-        username = val;
-        localStorage.setItem("satrancoyna_name", username);
-        updateProfileUI();
-      }
-      nameModal.classList.add("hidden");
-    });
-
-    const flagModal = document.getElementById("flagModal");
-    const flagGrid = document.getElementById("flagGrid");
-    COUNTRIES.forEach(c => {
-      const b = document.createElement("button");
-      b.className = "flag-option";
-      b.innerHTML = `<span style="font-size:1.5rem;">${c.flag}</span><span>${c.name}</span>`;
-      b.addEventListener("click", () => {
-        userFlag = c.flag;
-        localStorage.setItem("satrancoyna_flag", userFlag);
-        updateProfileUI();
-        flagModal.classList.add("hidden");
-      });
-      flagGrid.appendChild(b);
-    });
-    flagBtn.addEventListener("click", () => flagModal.classList.remove("hidden"));
-    document.getElementById("closeFlagModalBtn").addEventListener("click", () => flagModal.classList.add("hidden"));
-
-    updateProfileUI();
-    renderMiniBoards();
-    renderHistoryTable();
-    if (!username) nameModal.classList.remove("hidden");
+    syncAuthVisibility();
   </script>
 </body>
 </html>
